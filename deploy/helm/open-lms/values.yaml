@@ -1,0 +1,174 @@
+# Replace the example image repositories before installation. Both images run as
+# the node user (UID/GID 1000). Pull secrets must already exist in this namespace.
+imagePullSecrets: [] # List of { name: registry-credentials } references.
+
+serviceAccount:
+  create: true # Create a tokenless account shared by the two Deployments.
+  name: '' # Defaults to the release's full name. Required when create is false.
+  annotations: {} # Applied only to the chart-managed ServiceAccount.
+
+# Name of a pre-created API Secret. Empty selects <fullname>-secrets.
+# Supply DATABASE_URL and REDIS_URL. Optional private settings such as
+# BOOTSTRAP_ADMIN_EMAIL, SMTP_PASSWORD, LTI_KEY_ENCRYPTION_KEY, LTI_KEY_ENCRYPTION_KEY_PREVIOUS,
+# CONNECTOR_SECRETS_KEY and OTEL_EXPORTER_OTLP_HEADERS can go here too.
+existingSecret: ''
+
+# Development ONLY. Values and rendered Secrets are stored in Helm history.
+devSecret:
+  create: false # When true, leave existingSecret empty.
+  stringData: {} # Environment variable names and string values, including both URLs.
+
+# The API image contains @open-lms/db and its SQL migrations. API replicas
+# always run with MIGRATE_ON_START=false, even when this hook is disabled.
+migrations:
+  enabled: true # Disable only when applying migrations separately.
+  existingSecret: '' # Optional separate DATABASE_URL with DDL privileges.
+  serviceAccountName: '' # Pre-existing account. Empty uses the namespace default, token off.
+  activeDeadlineSeconds: 240 # Bound one attempt. Keep below Helm's timeout.
+
+# Session lengths in seconds for the external lms realm. Helm prints the
+# command to apply these in the release notes. Run it after changing values.
+keycloakSession:
+  LMS_SSO_IDLE_SECONDS: 1800
+  LMS_SSO_MAX_SECONDS: 36000
+  LMS_REMEMBER_ME_IDLE_SECONDS: 1800
+  LMS_REMEMBER_ME_MAX_SECONDS: 36000
+  LMS_ACCESS_TOKEN_SECONDS: 300
+  LMS_OFFLINE_IDLE_SECONDS: 1800
+  LMS_OFFLINE_MAX_SECONDS: 36000
+
+# Public address of the web app, for sign-in, such as https://lms.example.com. It must be a
+# redirect address of the lms-web client. Empty uses the first ingress.web host. Set it when
+# TLS ends in front of the ingress. Without either, the web app has no sign-in.
+webUrl: ''
+# Private realm URL for the web app's token requests. Empty uses config.OIDC_ISSUER.
+webInternalIssuer: ''
+
+# Public API ConfigMap entries. Keep credentials in the API Secret.
+config:
+  # DB_EXTRA_SCHEMAS: 'keycloak,audit' # Optional schemas the Job creates before migrations.
+  S3_ENDPOINT: https://s3.example.com # Reachable from the API. Used by /ready.
+  S3_BUCKET: lms # Pre-provisioned S3-compatible bucket.
+  VIDEO_MAX_BYTES: '' # Largest uploaded video in bytes. Empty means 20 GiB.
+  OIDC_ISSUER: https://id.example.com/realms/lms # Must match the token issuer.
+  OIDC_JWKS_URL: '' # Empty enables discovery, or specify a private certs URL.
+  OIDC_AUDIENCE: lms-web # Client or audience expected in access tokens.
+  # REQUIRE_ADMIN_MFA: 'false' # Quoted. Admins then need no one-time code. See docs/deploy.md.
+  CONNECTORS_ENABLED: 'false' # Quoted. When true, put CONNECTOR_SECRETS_KEY in the API Secret.
+  # CONNECTOR_RETURN_URL: https://lms.example.com/connections/return # Lets people connect their own accounts.
+  # SCORM_CONTENT_ORIGIN: https://*.lms-content.example.net # Turns SCORM courses on. See docs/deploy.md.
+  # LMS_WEB_URL: https://lms.example.com # Invite links start with it. Only it may show SCORM courses.
+  # Left out, the API gets the web app's address: webUrl above, or the first ingress.web host.
+  # SCORM_MAX_DATA_MB: '10' # Most data one attempt at a SCORM course may keep, 1 to 100.
+  # SCIM_BASE_URL: https://lms.example.com/scim/v2 # Where a directory syncs accounts. See docs/scim.md.
+  # SMTP_HOST: smtp.example.org # With SMTP_PORT, MAIL_FROM and LMS_WEB_URL, turns invite emails on.
+  # SMTP_PORT: '587' # Quoted. 465 uses TLS from the first byte, other ports upgrade with STARTTLS.
+  # SMTP_USER: lms-mailer # Optional login. Its password goes in the API Secret, never here.
+  # SMTP_SECURE: 'false' # Optional. 'true' or 'false' overrides what the port says.
+  # MAIL_FROM: 'Example School <no-reply@example.org>' # Sender of every email. See docs/deploy.md.
+  # LMS_PUBLIC_URL: https://lms.example.com # Where tools reach /lti. Its key goes in the API Secret.
+  # LTI_FRAME_ANCESTORS: https://lms.example.com # The web app's origin, if LMS_PUBLIC_URL has another.
+  # MCP_ENABLED: 'true' # Quoted. Lets AI assistants read a learner's own data. See docs/deploy.md.
+  # MCP_RESOURCE_URL: https://lms.example.com/mcp # The address people enter in the assistant.
+  # MCP_ALLOWED_ORIGINS: '' # Only for browser pages that call /mcp. Claude and ChatGPT need none.
+  # CONTEXT_INSTALL_MODE: connected # Lets names, emails and roles reach tools, and lets an AI
+  # provider be called. Left out, none of it happens.
+  AI_ENABLED: 'false' # Not used yet. AI is set up in the LMS (docs/ai-provider.md).
+  AI_BASE_URL: '' # Not used yet.
+  LOG_LEVEL: info # Pino log level.
+  OTEL_EXPORTER_OTLP_ENDPOINT: '' # OTLP/HTTP base URL. Empty disables tracing.
+
+# What learners see. These reach the web pods as LMS_NAME, LMS_LOGO*, LMS_SIGN_IN_*,
+# LEARNER_THEME and LMS_COACH_*. The API gets LMS_NAME too, to name the MCP connector.
+learner:
+  name: '' # Your organisation's name, in the menu, footer and browser tab. Empty shows Open LMS.
+  logo: '' # The https address of a logo picture, shown in place of the name.
+  logoOnLight: '' # The same logo for light pages: the admin's sign-in and setup.
+  signInTitle: '' # The heading of the sign-in page. Empty shows the usual one.
+  signInText: '' # The line under it. Give Keycloak both too, see docs/learner-themes.md.
+  coach: # The coach on the home, the same for every learner.
+    url: '' # The https address that opens it. Empty shows the coach as not connected yet.
+    name: ''
+    image: '' # The https address of its picture. Empty shows the first letter of the name.
+  theme: '' # The look of the learner pages. Empty uses the first theme. See docs/learner-themes.md.
+
+# Shared scheduling rules. Each selector is scoped to its own release and app.
+# Use [] to disable spreading or DoNotSchedule for hard placement requirements.
+topologySpreadConstraints:
+  - topologyKey: kubernetes.io/hostname
+    maxSkew: 1
+    whenUnsatisfiable: ScheduleAnyway
+  - topologyKey: topology.kubernetes.io/zone
+    maxSkew: 1
+    whenUnsatisfiable: ScheduleAnyway
+
+api:
+  image:
+    repository: registry.example.com/open-lms/api # Built from api.Dockerfile.
+    tag: '' # Empty uses Chart.appVersion.
+    digest: '' # sha256:<64 hex digits> takes precedence over the tag.
+    pullPolicy: IfNotPresent # Always, IfNotPresent or Never.
+  replicaCount: 2 # Ignored when the HPA controls replicas.
+  service:
+    port: 4000 # ClusterIP service port. The API listens on 4000.
+  resources: # Also used by the one-shot migration Job.
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: '1', memory: 512Mi }
+  probes:
+    # Check the process during startup and liveness, independent of data services.
+    startup: { path: /health, periodSeconds: 5, timeoutSeconds: 2, failureThreshold: 30 }
+    liveness: { path: /health, periodSeconds: 10, timeoutSeconds: 2, failureThreshold: 3 }
+    # Storage has its own 3 second timeout. Allow time for the full check.
+    readiness: { path: /ready, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 3 }
+  pdb:
+    enabled: true # Limit voluntary disruptions.
+    maxUnavailable: 1 # Number of replicas that may be unavailable.
+  autoscaling:
+    enabled: false # Requires the resource metrics API.
+    minReplicas: 2 # Lower bound when scaling.
+    maxReplicas: 10 # Upper bound when scaling.
+    targetCPUUtilizationPercentage: 70 # Percentage of requested CPU.
+
+web:
+  image:
+    repository: registry.example.com/open-lms/web # Built from next.Dockerfile with APP=web.
+    tag: '' # Empty uses Chart.appVersion.
+    digest: '' # A sha256 digest overrides the tag.
+    pullPolicy: IfNotPresent # Always, IfNotPresent or Never.
+  replicaCount: 2 # Ignored when the HPA controls replicas.
+  service:
+    port: 3000 # ClusterIP service port. Next.js listens on 3000.
+  resources: # Tune for the application's rendering load.
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: '1', memory: 512Mi }
+  probes: # The learner landing page is public and needs no external services.
+    startup: { path: /, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 30 }
+    liveness: { path: /, periodSeconds: 10, timeoutSeconds: 3, failureThreshold: 3 }
+    readiness: { path: /, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 3 }
+  pdb:
+    enabled: true # Limit voluntary disruptions.
+    maxUnavailable: 1 # Number of replicas that may be unavailable.
+  autoscaling:
+    enabled: false # Requires the resource metrics API.
+    minReplicas: 2 # Lower bound when scaling.
+    maxReplicas: 10 # Upper bound when scaling.
+    targetCPUUtilizationPercentage: 70 # Percentage of requested CPU.
+
+ingress:
+  enabled: false # Configure at least one web or API host when enabled.
+  className: '' # Empty uses the cluster's default IngressClass.
+  annotations: {} # Controller-specific string annotations.
+  # Paths use Prefix matching and are forwarded unchanged. Omit tlsSecretName for HTTP.
+  web:
+    hosts: [] # Example: [{ host: lms.example.com, paths: [/], tlsSecretName: lms-tls }]
+  api:
+    hosts: [] # Example: [{ host: api.example.com, paths: [/], tlsSecretName: api-tls }]
+
+networkPolicy:
+  enabled: false # Requires a NetworkPolicy-capable CNI. Leaves egress unchanged.
+  # Kubernetes NetworkPolicyPeer list allowed to reach the application ports.
+  # Match your ingress controller namespace. The web pods may also reach the API.
+  ingressFrom:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-system

@@ -1,0 +1,43 @@
+{
+  "name": "@open-lms/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Postgres schema (Drizzle) and its migrations",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsc -p tsconfig.json && node dist/sample-data/main.js load --address-from=../../.env",
+    "db:seed:remove": "tsc -p tsconfig.json && node dist/sample-data/main.js remove --address-from=../../.env"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@open-lms/config": "workspace:*",
+    "@types/pg": "^8.11.10",
+    "drizzle-kit": "^0.31.0"
+  },
+  "files": [
+    "dist",
+    "migrations"
+  ]
+}

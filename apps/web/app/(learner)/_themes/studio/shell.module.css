@@ -1,0 +1,596 @@
+/* The Studio frame. Phone first; the wider layouts follow at the end. */
+.shell {
+  --ink: #fff;
+  --ink-soft: rgb(255 255 255 / 92%);
+  --night: #1a1817;
+  --panel: rgb(var(--tint, 12 12 13) / 62%);
+  --row: rgb(var(--tint, 12 12 13) / 54%);
+  --pill: rgb(var(--tint, 12 12 13) / 45%);
+  --corner: 14px;
+  --corner-small: 10px;
+  --line: rgb(255 255 255 / 14%);
+  --line-strong: rgb(255 255 255 / 60%);
+  --edge: rgb(255 255 255 / 50%);
+  --gap: 10px;
+  --tabs: 54px;
+  /* The colours of the photo from top to bottom, for as long as it takes to load. */
+  --room: linear-gradient(
+    rgb(112 103 97),
+    rgb(150 146 148) 26%,
+    rgb(108 101 97) 52%,
+    rgb(92 77 63) 78%,
+    rgb(95 76 60)
+  );
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    calc(var(--tabs) + 24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  font-family: var(--font, 'Inter Variable'), Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  background: var(--night);
+}
+
+/* The same room as on a wide screen, darker only at the top, where the name of the site stands on it. */
+.shell::before,
+.main::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background:
+    linear-gradient(
+      rgb(var(--tint, 18 19 21) / 60%),
+      rgb(var(--tint, 18 19 21) / 46%) 64px,
+      rgb(var(--tint, 18 19 21) / 12%) 200px
+    ),
+    url('./room.webp') 34% center / cover,
+    var(--room);
+}
+
+/* An organisation's own picture can be any color, even white: darker, so titles still read well. */
+.shell[data-picture='own']::before,
+.shell[data-picture='own'] .main::after {
+  background:
+    linear-gradient(rgb(var(--tint, 30 23 19) / 78%), rgb(var(--tint, 30 23 19) / 84%)),
+    var(--picture) center / cover;
+}
+
+.shell *,
+.shell *::before,
+.shell *::after {
+  box-sizing: border-box;
+}
+
+/* In a layer, so any class wins over these resets, whatever order the files load in. */
+@layer learner-reset {
+  :where(.shell) :where(h1, h2, p, ul, ol) {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  :where(.shell) :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :where(.shell) :where(button) {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+}
+
+.shell :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  padding: 12px 16px;
+  color: var(--night);
+  background: #fff;
+  border-radius: var(--corner-small);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+/* What gets the focus stops above the tab bar, never behind it. */
+@media (width < 700px) {
+  :root:has(.shell[data-menu='on']) {
+    --covered-bottom: calc(76px + env(safe-area-inset-bottom));
+
+    scroll-padding-bottom: var(--covered-bottom);
+  }
+}
+
+/* No box of its own on a phone, so the menu inside can sit at the bottom of the screen. */
+.bar {
+  display: contents;
+}
+
+.logo {
+  min-width: 0;
+  margin-right: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 44px;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+
+/* A tab bar like a phone app's: full width, at the very bottom, clear of the home indicator. */
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(8px, env(safe-area-inset-left));
+  background: rgb(var(--tint, 22 22 23) / 88%);
+  backdrop-filter: blur(24px);
+  border-top: 1px solid var(--line);
+}
+
+.nav a {
+  display: grid;
+  gap: 2px;
+  place-content: center;
+  place-items: center;
+  height: var(--tabs);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: rgb(255 255 255 / 66%);
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+  color: var(--ink);
+}
+
+.nav svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav a[aria-current] svg {
+  fill: rgb(255 255 255 / 24%);
+}
+
+/* A quick second press must not select the menu's text, nor a tap flash it blue. */
+.account {
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.account summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -4px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.account summary::-webkit-details-marker {
+  display: none;
+}
+
+.account summary span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--night);
+  background: #fff;
+  border-radius: 50%;
+}
+
+.account summary svg {
+  display: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.2s;
+}
+
+.account[open] summary svg {
+  rotate: 180deg;
+}
+
+.footer {
+  display: none;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 10px;
+}
+
+/* A message is one sheet of dark glass: a large title, a few words, and what to do as a link at
+   the bottom. It can lie over a bright sky, so the photo behind it is dimmed: white words need it. */
+.main [data-message] {
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  max-width: 527px;
+  min-height: 331px;
+  padding: 24px;
+  text-align: center;
+  background: rgb(0 0 0 / 33%);
+  backdrop-filter: blur(28.5px) brightness(0.8);
+  border-color: rgb(249 249 249 / 9%);
+  border-radius: 24px;
+}
+
+.main [data-message] > [aria-hidden] {
+  display: none;
+}
+
+.main [data-message] > h1 {
+  align-self: end;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.main [data-message] > p {
+  max-width: 420px;
+  margin: 12px 0 24px;
+  font-size: 16.67px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--ink-soft);
+}
+
+.main [data-steps] {
+  justify-content: center;
+  margin: 0;
+}
+
+.main [data-steps] :is(a, button) {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.main [data-steps] :is(a, button):hover {
+  color: var(--ink);
+}
+
+/* Its height is fixed, so a wide logo and a square one both sit well in the bar. */
+.logo img {
+  display: block;
+  width: auto;
+  max-width: 160px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.logo:has(img) {
+  display: grid;
+  align-items: center;
+  height: 44px;
+}
+
+/* Nobody is signed in: no menu, so no room is kept for it. */
+.shell[data-menu='off'] {
+  --tabs: 0px;
+}
+
+.shell[data-menu='off'] .header:has(.bar:only-child) {
+  justify-content: center;
+}
+
+.shell[data-menu='off'] .bar:has(.logo img) {
+  background: none;
+  backdrop-filter: none;
+}
+
+.shell[data-menu='off'] .logo:has(img) {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+.shell[data-menu='off'] .logo img {
+  height: 30px;
+  max-width: min(160px, 60vw);
+  filter: drop-shadow(0 1px 3px var(--night));
+}
+
+/* From a tablet up, and a phone on its side: the menu joins the logo at the top. */
+@media (width >= 700px) {
+  .logo img {
+    height: 24px;
+  }
+
+  .shell {
+    --pad: clamp(20px, 3.4vw, 48px);
+    --panel: rgb(var(--tint, 10 8 7) / 56%);
+    --glass: rgb(252 252 252 / 32%);
+    --sheet: rgb(var(--tint, 10 8 7) / 18%);
+    --row: rgb(255 255 255 / 12%);
+    --pill: none;
+    --edge: #fff;
+    --top: clamp(20px, 7.8vh, 70px);
+
+    padding: var(--top) max(24px, env(safe-area-inset-right)) 20px
+      max(24px, env(safe-area-inset-left));
+    font-weight: 300;
+    --gap: 12px;
+    --corner: 16px;
+  }
+
+  /* The room as it is, with nothing over it. The glass keeps the text readable. */
+  .shell::before,
+  .main::after {
+    background:
+      url('./room.webp') center / cover,
+      var(--room);
+  }
+
+  /* An organisation's own picture may be white all over: a light veil and dark glass. */
+  .shell[data-picture='own'] {
+    --glass: rgb(var(--tint, 10 8 7) / 48%);
+  }
+
+  .shell[data-picture='own'] .footer {
+    background: var(--glass);
+    border-radius: var(--corner-small);
+  }
+
+  .shell[data-picture='own']::before,
+  .shell[data-picture='own'] .main::after {
+    background:
+      linear-gradient(rgb(var(--tint, 10 8 7) / 54%), rgb(var(--tint, 10 8 7) / 54%)),
+      var(--picture) center / cover;
+  }
+
+  .header {
+    justify-content: center;
+    min-height: 62px;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 62px;
+    padding: 12px;
+    background: var(--glass);
+    backdrop-filter: blur(50px);
+    border-radius: 16px;
+  }
+
+  .logo {
+    flex: none;
+    max-width: clamp(120px, 22vw, 300px);
+    padding: 0 24px 0 14px;
+    margin-right: 16px;
+    line-height: 38px;
+    font-weight: 700;
+    background: linear-gradient(rgb(250 250 250 / 45%), rgb(250 250 250 / 45%)) right / 1px 34px
+      no-repeat;
+    border-radius: 0;
+  }
+
+  .shell[data-menu='off'] .logo {
+    padding: 0 12px;
+    margin: 0;
+    background: none;
+  }
+
+  .nav {
+    position: static;
+    display: flex;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+  }
+
+  .nav a {
+    position: relative;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 16px;
+    font-weight: 300;
+    text-shadow: 0 0 6px rgb(0 0 0 / 45%);
+    color: var(--ink);
+    border-radius: 8px;
+  }
+
+  .nav svg {
+    display: none;
+  }
+
+  /* A taller area to press than the button that shows. */
+  .nav a::after {
+    position: absolute;
+    inset: -3px 0;
+    content: '';
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .nav a[aria-current] {
+    background: rgb(0 0 0 / 55%);
+    backdrop-filter: blur(25px);
+  }
+
+  .account {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .account summary {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 81px;
+    height: 56px;
+    margin: 0;
+    background: rgb(0 0 0 / 32%);
+    backdrop-filter: blur(50px);
+    border-radius: 12px;
+  }
+
+  .account summary:hover {
+    background: rgb(0 0 0 / 40%);
+  }
+
+  .account summary span {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .account summary svg {
+    display: block;
+  }
+
+  .main {
+    align-items: center;
+    padding: clamp(20px, 12vh, 108px) 0 24px;
+  }
+
+  .main [data-message] {
+    padding: 24px 32px;
+  }
+
+  .main [data-message] > h1 {
+    font-size: 36px;
+  }
+
+  .footer {
+    display: block;
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 2px 12px;
+    margin: 0 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    text-align: center;
+    text-shadow: 0 0 6px rgb(0 0 0 / 60%);
+  }
+}
+
+/* A tablet shows more sky behind the sheet than a wide screen does. */
+@media (700px <= width < 1180px) {
+  .shell {
+    --sheet: rgb(var(--tint, 10 8 7) / 44%);
+  }
+}
+
+/* A phone on its side: the menu sits over the bright sky, so its glass is darker. */
+@media (width >= 700px) and (height < 500px) {
+  .shell {
+    --glass: rgb(92 86 80 / 78%);
+  }
+}
+
+@media (width >= 1180px) {
+  .shell {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+}
+
+/* With nobody known, the message is the whole page: in the middle, and on the right where there is
+   room for the photo beside it. */
+.shell[data-menu='off'] .main {
+  justify-content: center;
+  padding-block: 24px;
+}
+
+.shell[data-menu='off'] .main > * {
+  width: min(100%, 527px);
+}
+
+@media (width >= 1024px) {
+  .shell[data-menu='off'] .main {
+    align-items: flex-end;
+  }
+}
+
+/* A page comes in from under the room once its skeleton is gone. Fading the page itself would take
+   the blur off its glass until the end. */
+.main::after {
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .main:not(:has(> [aria-busy='true']))::after {
+    animation: lift 200ms ease-out;
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 0.4;
+  }
+}

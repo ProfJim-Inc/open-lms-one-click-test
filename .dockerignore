@@ -1,0 +1,5 @@
+# Both application images copy the build context.
+backups/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,28 @@
+dn: ou=people,dc=example,dc=test
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=example,dc=test
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=alice,ou=people,dc=example,dc=test
+objectClass: inetOrgPerson
+uid: alice
+cn: Alice Learner
+givenName: Alice
+sn: Learner
+mail: alice@example.test
+
+dn: uid=bob,ou=people,dc=example,dc=test
+objectClass: inetOrgPerson
+uid: bob
+cn: Bob Tutor
+givenName: Bob
+sn: Tutor
+mail: bob@example.test
+
+dn: cn=learners,ou=groups,dc=example,dc=test
+objectClass: groupOfNames
+cn: learners
+member: uid=alice,ou=people,dc=example,dc=test

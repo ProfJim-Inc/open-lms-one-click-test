@@ -1,0 +1,336 @@
+.analytics {
+  gap: var(--gap);
+}
+
+.head {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* One line that scrolls to the edge of the screen, and fades there. */
+.head > div {
+  position: relative;
+  padding: 6px 16px;
+  margin: -6px -16px -2px;
+  overflow-x: auto;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent
+  );
+  scrollbar-width: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  margin: 0;
+  background: var(--panel);
+  backdrop-filter: blur(50px);
+  border-radius: var(--corner);
+}
+
+.stats dt {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+.stats dd {
+  display: flow-root;
+  min-height: 34px;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 200;
+  line-height: 34px;
+  letter-spacing: -0.04em;
+}
+
+.stats small {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+
+.dash {
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-top: 18px;
+  background: #fff;
+}
+
+.two {
+  display: grid;
+  gap: var(--gap);
+}
+
+.panel,
+.sessions {
+  padding: 12px;
+  background: var(--panel);
+  backdrop-filter: blur(50px);
+  border-radius: var(--corner);
+}
+
+.panel h2,
+.sessions h2 {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.panel p,
+.sessions p {
+  margin-top: 14px;
+  color: var(--ink-soft);
+}
+
+.panel.none {
+  display: grid;
+  gap: 10px;
+  place-content: center;
+  justify-items: center;
+  min-height: 300px;
+  text-align: center;
+}
+
+.panel.none h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.panel.none p {
+  margin: 0;
+}
+
+.panel.none a {
+  min-height: 44px;
+  margin-top: 10px;
+}
+
+.chart {
+  position: relative;
+  height: 116px;
+  margin: 32px 0 28px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.mark {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 0;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  border-image: linear-gradient(to right, transparent 32px, rgb(255 255 255 / 16%) 32px) 1;
+}
+
+.mark::first-line {
+  line-height: 0;
+}
+
+.plot {
+  position: absolute;
+  inset: 0 20px 0 46px;
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plot polyline {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.plot ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.plot li {
+  position: absolute;
+  inset: 0 auto;
+  width: 44px;
+  margin-left: -22px;
+  text-align: center;
+}
+
+.plot b {
+  position: absolute;
+  right: 0;
+  left: 0;
+  padding-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.plot b::after {
+  position: absolute;
+  bottom: -4.5px;
+  left: calc(50% - 4.5px);
+  width: 9px;
+  height: 9px;
+  content: '';
+  background: #fff;
+  border-radius: 50%;
+}
+
+.plot li:last-child b {
+  color: var(--ink);
+}
+
+.plot li span {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -8px;
+  left: -8px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.sessions li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 54px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sessions li:first-child {
+  border-top: 0;
+}
+
+.sessions li b {
+  font-weight: 400;
+}
+
+.sessions strong {
+  font-size: 18px;
+  font-weight: 300;
+}
+
+@media (width >= 700px) {
+  .sessions strong {
+    font-size: 22px;
+  }
+
+  .dash {
+    margin-top: 24px;
+  }
+
+  .stats dt {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .analytics {
+    gap: 20px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .head > div {
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .head button {
+    padding: 0 16px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .stats[data-three] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats dd {
+    margin-top: 6px;
+    font-size: 44px;
+    letter-spacing: -0.03em;
+    min-height: 48px;
+    line-height: 48px;
+  }
+
+  .stats small {
+    font-size: 16px;
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .panel,
+  .sessions {
+    padding: 24px;
+  }
+
+  .panel h2,
+  .sessions h2 {
+    margin-bottom: 14px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .chart {
+    height: 184px;
+    margin: 36px 0 28px;
+  }
+
+  .sessions li {
+    min-height: 58px;
+    padding: 9px 0;
+    border-color: rgb(255 255 255 / 16%);
+    gap: 16px;
+  }
+
+  .sessions li:first-child {
+    min-height: 49px;
+    padding-top: 0;
+  }
+
+  .sessions li b {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .sessions li span span {
+    font-size: 13.5px;
+    line-height: 19px;
+  }
+}

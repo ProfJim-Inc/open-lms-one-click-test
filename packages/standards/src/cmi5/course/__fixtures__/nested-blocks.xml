@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+  <course id="https://courses.example.org/cmi5/rocks">
+    <title>
+      <langstring lang="en-GB">Rocks and minerals</langstring>
+      <langstring lang="fr-FR">Roches et minéraux</langstring>
+    </title>
+    <description>
+      <langstring lang="en-GB">Igneous, sedimentary and metamorphic rock.</langstring>
+    </description>
+  </course>
+  <objectives>
+    <objective id="https://courses.example.org/objectives/identify-rock">
+      <title><langstring lang="en-GB">Identify a rock</langstring></title>
+      <description><langstring lang="en-GB">Name the three kinds of rock.</langstring></description>
+    </objective>
+    <objective id="https://courses.example.org/objectives/rock-cycle">
+      <title><langstring lang="en-GB">The rock cycle</langstring></title>
+      <description><langstring lang="en-GB">Explain how one kind becomes another.</langstring></description>
+    </objective>
+  </objectives>
+  <block id="https://courses.example.org/cmi5/rocks/blocks/kinds">
+    <title><langstring lang="en-GB">Kinds of rock</langstring></title>
+    <description><langstring lang="en-GB">The three families.</langstring></description>
+    <objectives>
+      <objective idref="https://courses.example.org/objectives/identify-rock"/>
+    </objectives>
+    <au id="https://courses.example.org/cmi5/rocks/aus/igneous" moveOn="CompletedOrPassed" masteryScore="0.8">
+      <title><langstring lang="en-GB">Igneous rock</langstring></title>
+      <description><langstring lang="en-GB">Rock from magma.</langstring></description>
+      <url>igneous/index.html?lang=en</url>
+      <launchParameters>{"level":"intro"}</launchParameters>
+      <entitlementKey>rocks-2026</entitlementKey>
+    </au>
+    <au id="https://courses.example.org/cmi5/rocks/aus/sedimentary" moveOn="NotApplicable">
+      <title><langstring lang="en-GB">Sedimentary rock</langstring></title>
+      <description><langstring lang="en-GB">Rock from layers.</langstring></description>
+      <url>sedimentary/index.html</url>
+    </au>
+  </block>
+  <block id="https://courses.example.org/cmi5/rocks/blocks/cycle">
+    <title><langstring lang="en-GB">The rock cycle</langstring></title>
+    <description><langstring lang="en-GB">How rock changes.</langstring></description>
+    <au id="https://courses.example.org/cmi5/rocks/aus/quiz" launchMethod="OwnWindow" moveOn="CompletedAndPassed"
+        masteryScore="0.5" activityType="http://adlnet.gov/expapi/activities/assessment">
+      <title><langstring lang="en-GB">Quiz</langstring></title>
+      <description><langstring lang="en-GB">Ten questions.</langstring></description>
+      <objectives>
+        <objective idref="https://courses.example.org/objectives/rock-cycle"/>
+      </objectives>
+      <url>https://quiz.example.net/rocks/start</url>
+    </au>
+    <block id="https://courses.example.org/cmi5/rocks/blocks/cycle/extra">
+      <title><langstring lang="en-GB">Going further</langstring></title>
+      <description><langstring lang="en-GB">Optional reading.</langstring></description>
+      <au id="https://courses.example.org/cmi5/rocks/aus/reading" moveOn="Passed">
+        <title><langstring>Reading</langstring></title>
+        <description><langstring>A short text.</langstring></description>
+        <url>./reading/../reading/start.html#top</url>
+      </au>
+    </block>
+  </block>
+</courseStructure>

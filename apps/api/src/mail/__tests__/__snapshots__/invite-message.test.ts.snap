@@ -1,0 +1,50 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the layout > keeps the default mail as it was 1`] = `
+"<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Harbour School</title>
+<style>
+body{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}
+.button:hover,.button:focus{background:#0B3E45!important;color:#FFFFFF!important}
+@media (max-width:600px){.pad{padding:30px 20px!important}}
+@media (prefers-color-scheme:dark){
+.page{background:#1A1D1C!important}
+.ink{color:#FDFBF7!important}
+.muted{color:#C9C2B2!important}
+.accent{color:#648E94!important}
+.hairline{border-top-color:#3D4644!important}
+}
+</style>
+</head>
+<body class="page" style="margin:0;padding:0;background:#FFFFFF">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">Accept your invitation to the Harbour School learning platform.</div>
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF"><tr><td align="center">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px"><tr>
+<td class="pad" align="left" style="padding:60px 40px 40px;text-align:left">
+<p class="ink" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:18px;line-height:28px;color:#1A1D1C;overflow-wrap:anywhere;word-break:break-word;margin:0 0 16px">Hi there,</p>
+<p class="ink" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:18px;line-height:28px;color:#1A1D1C;overflow-wrap:anywhere;word-break:break-word;margin:0 0 24px">You&#39;ve been invited to join the <strong class="accent" style="color:#10515A">Harbour School</strong> learning platform.</p>
+<p class="ink" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:16px;line-height:25px;color:#1A1D1C;overflow-wrap:anywhere;word-break:break-word;margin:0 0 16px">You&#39;re joining as a <strong>learner</strong>. Your courses and your progress will be in one place.</p>
+<p class="ink" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:16px;line-height:25px;color:#1A1D1C;overflow-wrap:anywhere;word-break:break-word;margin:0 0 24px">Create a password, add your name, and you can start.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 32px"><tr>
+<td bgcolor="#10515A" style="background:#10515A;border-radius:6px"><a href="https://lms.test/invite/q83vEjRWeJCrze8BI0VniQ_-aGVsbG8td29ybGQtMTIzNDU2Nzg" class="button" style="font-family:Inter, Arial, Helvetica, sans-serif;display:inline-block;padding:14px 22px;font-size:16px;font-weight:600;line-height:1;color:#FFFFFF;text-decoration:none;border-radius:6px">Accept invitation</a></td>
+</tr></table>
+<p class="muted" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:14px;line-height:22px;color:#5B605E;overflow-wrap:anywhere;word-break:break-word;margin:0">Sign in with ada@example.com.</p>
+<p class="muted" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:14px;line-height:22px;color:#5B605E;overflow-wrap:anywhere;word-break:break-word;margin:0">This link expires in 7 days.</p>
+<p class="muted" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:14px;line-height:22px;color:#5B605E;overflow-wrap:anywhere;word-break:break-word;margin:0">Button not working? <a href="https://lms.test/invite/q83vEjRWeJCrze8BI0VniQ_-aGVsbG8td29ybGQtMTIzNDU2Nzg" class="accent" style="color:#10515A;font-weight:600;text-decoration:underline">Open this link</a></p>
+<div class="hairline" style="border-top:1px solid #E4DED2;margin:50px 0 30px;font-size:0;line-height:0">&nbsp;</div>
+<p class="muted" style="font-family:Inter, Arial, Helvetica, sans-serif;font-size:13px;line-height:20px;color:#5B605E;overflow-wrap:anywhere;word-break:break-word;margin:0">This is an automated message. Please do not reply.<br>You&#39;re receiving this because you were invited to join Harbour School.<br>If you weren&#39;t expecting it, you can ignore this email.</p>
+</td>
+</tr></table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
+</body>
+</html>"
+`;

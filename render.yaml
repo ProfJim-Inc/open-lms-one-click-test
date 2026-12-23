@@ -1,0 +1,163 @@
+# Render Blueprint, the TRIAL option: one click creates the whole stack, already wired
+# together. The data lives in a Render account, so for production use Docker Compose or Helm
+# on infrastructure you run (docs/deploy.md).
+#   https://render.com/deploy?repo=https://github.com/ProfJim-Inc/open-lms-one-click-test
+# Spec: https://render.com/docs/blueprint-spec
+#
+# What you get:
+#   web       Next.js app (public)
+#   api       LMS API (public), runs the DB migrations on start
+#   auth      Keycloak (public sign-in page; admin console off), own schema in the same Postgres
+#   files     SeaweedFS S3 file store (private, on a persistent disk, S3 keys required)
+#   cache     Render Key Value (Valkey, private)
+#   lms-db    Render Postgres (private)
+# Render asks for one thing, the first admin's email address. It generates the secrets, and the
+# services take their public addresses from each other. See docs/deploy.md for the first sign-in
+# and for custom domains.
+
+databases:
+  - name: lms-db
+    databaseName: lms
+    user: lms
+    plan: 0.1c-256mb
+    postgresMajorVersion: '17'
+    ipAllowList: [] # private network only; no access from the internet
+
+services:
+  - type: keyvalue
+    name: cache
+    plan: free
+    maxmemoryPolicy: noeviction
+    ipAllowList: [] # private network only
+
+  - type: pserv
+    name: files
+    runtime: docker
+    dockerfilePath: ./deploy/docker/seaweedfs.Dockerfile
+    dockerContext: .
+    plan: 0.5c-512mb
+    disk:
+      name: files
+      mountPath: /data
+      sizeGB: 10
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: S3_ACCESS_KEY_ID
+        value: lms
+      - key: S3_SECRET_ACCESS_KEY
+        generateValue: true # the API gets the same value below
+
+  - type: web
+    name: auth
+    runtime: docker
+    dockerfilePath: ./deploy/docker/keycloak.Dockerfile
+    dockerContext: .
+    plan: 1c-2g # Keycloak needs about 1 GB of memory
+    healthCheckPath: /realms/master
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: PORT
+        value: '8080'
+      - key: DATABASE_URL # the start script turns this into Keycloak's KC_DB_* settings
+        fromDatabase: { name: lms-db, property: connectionString }
+      - key: KC_DB_SCHEMA # Keycloak's tables stay out of the LMS schema
+        value: keycloak
+      - key: KC_WAIT_FOR # the API creates the keycloak schema before it starts listening
+        fromService: { type: web, name: api, property: hostport }
+      # The only site people may sign in from. A custom domain goes in LMS_WEB_URL, which wins and
+      # which a Blueprint sync leaves alone.
+      - key: LMS_WEB_DEFAULT_URL
+        fromService: { type: web, name: web, envVarKey: RENDER_EXTERNAL_URL }
+      - key: KC_ADMIN_CONSOLE # set to on while setting up, then back to off (docs/deploy.md)
+        value: 'off'
+      - key: KC_BOOTSTRAP_ADMIN_USERNAME
+        value: admin
+      - key: KC_BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true # read it in the Render dashboard, under auth > Environment
+      - key: BOOTSTRAP_ADMIN_EMAIL # with the password below, makes the first admin's account
+        fromService: { type: web, name: api, envVarKey: BOOTSTRAP_ADMIN_EMAIL }
+      - key: FIRST_ADMIN_PASSWORD # for the first sign-in only; read it here, then remove it
+        generateValue: true
+      - key: SIGN_IN_ACCOUNTS_CLIENT_ID # an invite makes the person's sign-in account
+        value: lms-accounts
+      - key: SIGN_IN_ACCOUNTS_CLIENT_SECRET
+        generateValue: true # the API gets the same value below
+      # Applied automatically after the lms realm is ready (docs/deploy.md).
+      - key: LMS_SSO_IDLE_SECONDS
+        value: '1800'
+      - key: LMS_SSO_MAX_SECONDS
+        value: '36000'
+      - key: LMS_REMEMBER_ME_IDLE_SECONDS
+        value: '1800'
+      - key: LMS_REMEMBER_ME_MAX_SECONDS
+        value: '36000'
+      - key: LMS_ACCESS_TOKEN_SECONDS
+        value: '300'
+      - key: LMS_OFFLINE_IDLE_SECONDS
+        value: '1800'
+      - key: LMS_OFFLINE_MAX_SECONDS
+        value: '36000'
+
+  - type: web
+    name: api
+    runtime: docker
+    dockerfilePath: ./deploy/docker/api.Dockerfile
+    dockerContext: .
+    plan: 0.5c-512mb
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: MIGRATE_ON_START
+        value: 'true'
+      - key: DB_EXTRA_SCHEMAS
+        value: keycloak
+      - key: DATABASE_URL
+        fromDatabase: { name: lms-db, property: connectionString }
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: cache, property: connectionString }
+      - key: S3_HOST
+        fromService: { type: pserv, name: files, property: host }
+      - key: S3_PORT
+        value: '8333'
+      - key: S3_BUCKET
+        value: lms
+      - key: S3_ACCESS_KEY_ID
+        value: lms
+      - key: S3_SECRET_ACCESS_KEY
+        fromService: { type: pserv, name: files, envVarKey: S3_SECRET_ACCESS_KEY }
+      - key: OIDC_AUDIENCE # the lms-web client in deploy/keycloak/lms-realm.json
+        value: lms-web
+      - key: KEYCLOAK_PUBLIC_URL # the issuer is this plus /realms/lms
+        fromService: { type: web, name: auth, envVarKey: RENDER_EXTERNAL_URL }
+      - key: SIGN_IN_ACCOUNTS_URL
+        fromService: { type: web, name: auth, envVarKey: RENDER_EXTERNAL_URL }
+      - key: SIGN_IN_ACCOUNTS_CLIENT_ID
+        value: lms-accounts
+      - key: SIGN_IN_ACCOUNTS_CLIENT_SECRET
+        fromService: { type: web, name: auth, envVarKey: SIGN_IN_ACCOUNTS_CLIENT_SECRET }
+      - key: BOOTSTRAP_ADMIN_EMAIL # the first LMS admin; remove it after they sign in
+        sync: false
+      - key: LMS_WEB_DEFAULT_URL # invite links start with it, unless LMS_WEB_URL is set
+        fromService: { type: web, name: web, envVarKey: RENDER_EXTERNAL_URL }
+      - key: CONNECTOR_SECRETS_KEY # encrypts saved AI provider keys; keep a copy of it
+        generateValue: true
+      - key: AI_ENABLED
+        value: 'false'
+
+  - type: web
+    name: web
+    runtime: docker
+    dockerfilePath: ./deploy/docker/next.Dockerfile
+    dockerContext: .
+    plan: 0.5c-512mb
+    healthCheckPath: /
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: APP
+        value: web
+      - key: HOSTNAME # Next.js standalone binds to this; the container hostname is not reachable
+        value: 0.0.0.0
+      - key: API_BASE_URL # private address, as host:port
+        fromService: { type: web, name: api, property: hostport }
+      - key: KEYCLOAK_PUBLIC_URL # as on api. The web app's own address comes from Render.
+        fromService: { type: web, name: auth, envVarKey: RENDER_EXTERNAL_URL }

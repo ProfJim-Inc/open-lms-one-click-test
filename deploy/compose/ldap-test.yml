@@ -1,0 +1,31 @@
+# Test-only overlay for scripts/__tests__/ldap-test.sh. The normal Compose stack never loads it.
+services:
+  postgres: { ports: !reset [] }
+  keycloak:
+    ports: !override ['127.0.0.1::8080']
+
+  openldap:
+    profiles: [ldap-test]
+    image: osixia/openldap:1.5.0
+    environment:
+      LDAP_DOMAIN: example.test
+      LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD:?run scripts/__tests__/ldap-test.sh}
+      LDAP_CONFIG_PASSWORD: ${LDAP_CONFIG_PASSWORD:?run scripts/__tests__/ldap-test.sh}
+      LDAP_READONLY_USER: 'true'
+      LDAP_READONLY_USER_PASSWORD: ${LDAP_BIND_CREDENTIAL:?run scripts/__tests__/ldap-test.sh}
+      LDAP_TLS: 'false'
+      # The temporary bootstrap server listens on 389. Only the final server uses 1389.
+      LDAP_PORT: '1389'
+      LDAP_SEED_INTERNAL_LDIF_PATH: /seed.ldif
+    volumes:
+      - ./ldap-test.ldif:/seed.ldif:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          ldapsearch -x -H ldap://openldap:1389 -D cn=readonly,dc=example,dc=test
+          -w "$${LDAP_READONLY_USER_PASSWORD}" -s base
+          -b cn=learners,ou=groups,dc=example,dc=test dn >/dev/null
+      interval: 3s
+      timeout: 5s
+      retries: 40

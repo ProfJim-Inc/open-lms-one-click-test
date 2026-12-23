@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+  <course id="https://courses.example.org/cmi5/ladders">
+    <title><langstring lang="en">Ladders</langstring></title>
+    <description><langstring lang="en">Going up and down safely.</langstring></description>
+  </course>
+  <au id="https://courses.example.org/cmi5/ladders/au/1" moveOn="Completed">
+    <title><langstring lang="en">Using a ladder</langstring></title>
+    <description><langstring lang="en">Three points of contact.</langstring></description>
+    <url>index.html</url>
+  </au>
+</courseStructure>

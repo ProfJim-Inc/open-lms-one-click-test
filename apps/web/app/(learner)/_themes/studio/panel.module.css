@@ -1,0 +1,9 @@
+/* On a phone these pages have no card of their own, and their text would stand on the photo. */
+@media (width < 700px) {
+  .panel {
+    padding: 14px;
+    background: var(--panel);
+    backdrop-filter: blur(50px);
+    border-radius: var(--corner);
+  }
+}

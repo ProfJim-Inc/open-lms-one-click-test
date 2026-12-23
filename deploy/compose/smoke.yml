@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      # The smoke admin signs in by password grant, which carries no OTP evidence. The realm's
+      # two-step flow is still checked; real installs keep REQUIRE_ADMIN_MFA on.
+      REQUIRE_ADMIN_MFA: 'false'

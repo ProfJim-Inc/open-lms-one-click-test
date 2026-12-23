@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd"
+                 xmlns:tags="https://tags.example.org/schema/tags.xsd">
+  <course id="https://courses.example.org/cmi5/weather" tags:audience="adults">
+    <title><langstring lang="en-GB">Weather</langstring></title>
+    <description><langstring lang="en-GB">Clouds and wind.</langstring></description>
+  </course>
+  <au id="https://courses.example.org/cmi5/weather/aus/clouds">
+    <title><langstring lang="en-GB">Clouds</langstring></title>
+    <description><langstring lang="en-GB">Kinds of cloud.</langstring></description>
+    <url>clouds/index.html</url>
+    <tags:tag ref="https://tags.example.org/tags/science"/>
+    <tags:tag ref="https://tags.example.org/tags/outdoors"/>
+  </au>
+  <tags:catalogue>
+    <tags:entry id="https://tags.example.org/tags/science">
+      <tags:title><langstring lang="en-GB">Science</langstring></tags:title>
+    </tags:entry>
+  </tags:catalogue>
+</courseStructure>

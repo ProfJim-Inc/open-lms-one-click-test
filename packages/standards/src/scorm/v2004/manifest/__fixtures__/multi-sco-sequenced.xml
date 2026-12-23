@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hand-written sample: three SCOs and a shared asset, SCORM 2004 3rd Edition, with the kinds of
+  sequencing an authoring tool commonly writes. The reader must report each kind as not enforced.
+-->
+<manifest identifier="warehouse-induction" version="2.1"
+  xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+  xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+  xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3"
+  xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 3rd Edition</schemaversion>
+  </metadata>
+  <organizations default="induction-org">
+    <organization identifier="induction-org">
+      <title>Warehouse Induction</title>
+      <item identifier="welcome" identifierref="welcome-resource">
+        <title>Welcome</title>
+        <adlnav:presentation>
+          <adlnav:navigationInterface>
+            <adlnav:hideLMSUI>previous</adlnav:hideLMSUI>
+          </adlnav:navigationInterface>
+        </adlnav:presentation>
+      </item>
+      <item identifier="modules">
+        <title>Modules</title>
+        <item identifier="manual-handling" identifierref="handling-resource" parameters="?lang=en">
+          <title>Manual Handling</title>
+          <adlcp:completionThreshold>0.75</adlcp:completionThreshold>
+          <imsss:sequencing IDRef="module-rules"/>
+        </item>
+        <item identifier="forklift-awareness" identifierref="forklift-resource">
+          <title>Forklift Awareness</title>
+          <imsss:sequencing IDRef="module-rules">
+            <imsss:sequencingRules>
+              <imsss:preConditionRule>
+                <imsss:ruleConditions>
+                  <imsss:ruleCondition referencedObjective="handling-done" operator="not" condition="satisfied"/>
+                </imsss:ruleConditions>
+                <imsss:ruleAction action="disabled"/>
+              </imsss:preConditionRule>
+            </imsss:sequencingRules>
+            <imsss:objectives>
+              <imsss:primaryObjective objectiveID="forklift-quiz" satisfiedByMeasure="true">
+                <imsss:minNormalizedMeasure>0.7</imsss:minNormalizedMeasure>
+              </imsss:primaryObjective>
+              <imsss:objective objectiveID="handling-done">
+                <imsss:mapInfo targetObjectiveID="induction.handling-done" readSatisfiedStatus="true"/>
+              </imsss:objective>
+            </imsss:objectives>
+          </imsss:sequencing>
+        </item>
+        <imsss:sequencing>
+          <imsss:controlMode choice="true" flow="true" forwardOnly="false"/>
+        </imsss:sequencing>
+      </item>
+      <imsss:sequencing>
+        <imsss:controlMode choice="true" flow="true"/>
+        <imsss:rollupRules>
+          <imsss:rollupRule childActivitySet="all">
+            <imsss:rollupConditions>
+              <imsss:rollupCondition condition="completed"/>
+            </imsss:rollupConditions>
+            <imsss:rollupAction action="completed"/>
+          </imsss:rollupRule>
+        </imsss:rollupRules>
+      </imsss:sequencing>
+    </organization>
+  </organizations>
+  <resources xml:base="content/">
+    <resource identifier="welcome-resource" type="webcontent" adlcp:scormType="sco" href="welcome/index.html">
+      <file href="welcome/index.html"/>
+      <dependency identifierref="shared-assets"/>
+    </resource>
+    <resource identifier="handling-resource" type="webcontent" adlcp:scormType="sco" xml:base="handling/" href="index.html">
+      <file href="index.html"/>
+      <dependency identifierref="shared-assets"/>
+    </resource>
+    <resource identifier="forklift-resource" type="webcontent" adlcp:scormType="sco" xml:base="forklift/" href="index.html">
+      <file href="index.html"/>
+      <dependency identifierref="shared-assets"/>
+    </resource>
+    <resource identifier="shared-assets" type="webcontent" adlcp:scormType="asset">
+      <file href="shared/styles.css"/>
+      <file href="shared/scorm-api.js"/>
+    </resource>
+  </resources>
+  <imsss:sequencingCollection>
+    <imsss:sequencing ID="module-rules">
+      <imsss:limitConditions attemptLimit="3" attemptAbsoluteDurationLimit="PT45M"/>
+      <imsss:objectives>
+        <imsss:primaryObjective objectiveID="module-quiz" satisfiedByMeasure="true">
+          <imsss:minNormalizedMeasure>0.6</imsss:minNormalizedMeasure>
+        </imsss:primaryObjective>
+      </imsss:objectives>
+      <imsss:deliveryControls completionSetByContent="true" objectiveSetByContent="true"/>
+    </imsss:sequencing>
+  </imsss:sequencingCollection>
+</manifest>

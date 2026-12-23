@@ -1,0 +1,2 @@
+ALTER TABLE "courses" ADD COLUMN "thumbnail_url" text;--> statement-breakpoint
+ALTER TABLE "courses" ADD CONSTRAINT "courses_thumbnail_url_http" CHECK ("courses"."thumbnail_url" ~ '^https?://' and char_length("courses"."thumbnail_url") <= 2048);

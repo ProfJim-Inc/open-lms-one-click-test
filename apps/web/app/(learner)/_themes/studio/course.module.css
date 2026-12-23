@@ -1,0 +1,354 @@
+.course {
+  gap: 10px;
+}
+
+.head h1 {
+  overflow-wrap: break-word;
+}
+
+.filter,
+.side [data-cover],
+.percent,
+.facts,
+.name {
+  display: none;
+}
+
+.side {
+  padding: 12px;
+  background: var(--panel);
+  backdrop-filter: blur(50px);
+  border-radius: var(--corner);
+}
+
+.summary {
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: balance;
+}
+
+.summary + .finished {
+  margin-top: 8px;
+}
+
+.finished {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.finished p:first-child {
+  font-weight: 500;
+}
+
+.steps {
+  display: flex;
+  gap: min(6px, 1%);
+  margin-top: 14px;
+}
+
+.steps i {
+  flex: 1;
+  height: 4px;
+  background: rgb(255 255 255 / 22%);
+  border-radius: 4px;
+}
+
+.steps i[data-done='true'] {
+  background: #fff;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+.go {
+  width: 100%;
+  min-height: 44px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.module {
+  background: var(--row);
+  backdrop-filter: blur(50px);
+  border-radius: var(--corner);
+}
+
+.module h2 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.module button,
+.module .toggle {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.module button b,
+.module .toggle b {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.module svg {
+  flex: none;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.module[data-open='true'] svg {
+  rotate: 180deg;
+}
+
+/* Start and Open here have the corners of every other button. */
+.item > a,
+.item > .act {
+  border-radius: var(--corner-small);
+}
+
+.done,
+.later {
+  flex: none;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@media (width < 700px) {
+  .later {
+    flex: 0 1 auto;
+    max-width: 96px;
+    text-align: right;
+  }
+
+  .head {
+    margin-bottom: 8px;
+  }
+
+  .item > :first-child {
+    display: none;
+  }
+
+  .module[data-open='false'] ul {
+    display: none;
+  }
+
+  .module ul {
+    padding: 0 8px 8px;
+  }
+
+  .item {
+    background: rgb(0 0 0 / 20%);
+    border-radius: var(--corner-small);
+  }
+}
+
+/* One panel holds the title and the modules. It is drawn behind them, so the page still reads
+   title, details, modules, which is the order a phone shows. */
+@media (width >= 700px) {
+  .course {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) clamp(230px, 29vw, 330px);
+    gap: 0 clamp(16px, 2.3vw, 32px);
+  }
+
+  .course::before {
+    grid-area: 1 / 1 / 3 / 2;
+    content: '';
+    background: var(--panel);
+    backdrop-filter: blur(50px);
+    border-radius: 16px;
+  }
+
+  /* In front of the panel: its glass would otherwise be drawn over the text. */
+  .head,
+  .modules {
+    position: relative;
+  }
+
+  .head {
+    grid-area: 1 / 1;
+    padding: 24px;
+    margin: 24px 24px 0;
+    background: rgb(0 0 0 / 42%);
+    border-radius: 16px;
+  }
+
+  .head h1 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .filter {
+    display: flex;
+    min-width: 0;
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid rgb(255 255 255 / 75%);
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 2 / 3 / 3;
+    gap: 16px;
+    align-self: start;
+    padding: 0 24px 24px;
+    overflow: hidden;
+  }
+
+  .side [data-cover] {
+    display: block;
+    width: calc(100% + 48px);
+    height: 200px;
+    margin: 0 -24px -8px;
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+
+  .summary {
+    font-size: 15px;
+    line-height: 22px;
+    text-wrap: wrap;
+  }
+
+  .percent {
+    display: block;
+    font-size: 52px;
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .percent small {
+    margin-left: 8px;
+    font-size: 22px;
+  }
+
+  .summary + .finished {
+    margin: 0;
+  }
+
+  .finished {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  /* A long name of a module ends in dots on its button; the list below has all of it. */
+  .filter button {
+    max-width: 100%;
+  }
+
+  .filter span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .steps,
+  .ends {
+    display: none;
+  }
+
+  .facts {
+    display: block;
+    margin: 0;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .facts div {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-top: 1px solid rgb(255 255 255 / 16%);
+  }
+
+  .facts dt {
+    color: var(--ink-soft);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .go {
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .modules {
+    display: block;
+    grid-area: 2 / 1;
+    padding: 0 24px 24px;
+  }
+
+  .module {
+    margin-top: 18px;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .module[data-picked='false'] {
+    display: none;
+  }
+
+  .module button,
+  .module .toggle {
+    display: none;
+  }
+
+  .name {
+    display: block;
+    margin: 0 0 8px 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ink-soft);
+  }
+
+  .item > a,
+  .item > .act {
+    min-width: 96px;
+  }
+
+  .done {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+}
+
+/* Too narrow for both side by side: the panel's own padding goes first. */
+@media (700px <= width < 900px) {
+  .head {
+    padding: 18px;
+    margin: 14px 14px 0;
+  }
+
+  .modules {
+    padding: 0 14px 14px;
+  }
+}

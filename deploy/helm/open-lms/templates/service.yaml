@@ -1,0 +1,20 @@
+{{- range $component := list "api" "web" }}
+{{- $app := index $.Values $component }}
+{{- $ctx := dict "root" $ "component" $component }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "open-lms.fullname" $ }}-{{ $component }}
+  labels:
+    {{- include "open-lms.labels" $ctx | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "open-lms.selectorLabels" $ctx | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ $app.service.port }}
+      targetPort: http
+      protocol: TCP
+{{- end }}

@@ -1,0 +1,43 @@
+/* The account menu: the person at the top (person.module.css), a line, then where to go. The round
+   button that opens it is in shell.module.css. */
+.menu {
+  --soft: rgb(255 255 255 / 72%);
+  --wrong: #ffb4a9;
+
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(296px, 100vw - 32px);
+  padding: 8px;
+  font-weight: 400;
+  background: #2c2825;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.line {
+  height: 1px;
+  margin: 8px 4px;
+  background: var(--line);
+  border: 0;
+}
+
+/* Each icon stands under the middle of the badge, each word under the name. */
+.row {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 10px;
+}
+
+.row svg {
+  flex: none;
+  color: var(--soft);
+}
+
+.row:hover {
+  background: rgb(255 255 255 / 10%);
+}

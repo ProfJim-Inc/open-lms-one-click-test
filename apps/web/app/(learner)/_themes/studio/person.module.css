@@ -1,0 +1,208 @@
+/* The person at the top of the account menu. Reading and editing share one layout: only the
+   name's line changes, and one row comes below the email. */
+.person {
+  --line-height: 32px;
+  --overhang: 8px;
+
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 4px 8px;
+}
+
+.face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 8px;
+  background: rgb(255 255 255 / 12%);
+  border-radius: 50%;
+}
+
+.person[data-alone] {
+  --line-height: 36px;
+}
+
+.person[data-alone] .face {
+  margin-top: 0;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.line {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--line-height);
+  padding-block: 3px;
+  text-align: left;
+  isolation: isolate;
+}
+
+/* Two lines at most, broken anywhere: a long name or address never widens the menu. */
+.name,
+.email {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.name,
+.field input {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+/* An email in the place of the name: small enough for most to stay on one line. */
+.person[data-alone] .name {
+  font-size: 14px;
+}
+
+.email {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--soft);
+}
+
+.line svg {
+  flex: none;
+  color: var(--soft);
+}
+
+.line:hover svg,
+.line:focus-visible svg {
+  color: var(--ink);
+}
+
+/* Drawn around the words, so they stand in line with the email. */
+button.line::before {
+  position: absolute;
+  inset: 0 calc(-1 * var(--overhang));
+  z-index: -1;
+  content: '';
+  border-radius: 8px;
+}
+
+button.line:hover::before {
+  background: rgb(255 255 255 / 10%);
+}
+
+button.line:focus-visible {
+  outline: none;
+}
+
+button.line:focus-visible::before {
+  outline: 2px solid var(--ink);
+}
+
+/* Slim to look at, but 44px tall to press. */
+button.line::after,
+.field::after {
+  position: absolute;
+  inset: -6px calc(-1 * var(--overhang));
+  content: '';
+}
+
+.swap {
+  display: grid;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+/* The room of the pencil too, or a long name would break elsewhere than it did. */
+.swap > .line {
+  padding-right: 20px;
+  visibility: hidden;
+}
+
+.field {
+  position: relative;
+  align-self: start;
+  margin-left: calc(-1 * var(--overhang));
+}
+
+.field input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: var(--line-height);
+  padding: 0 calc(var(--overhang) - 1px);
+  font-family: inherit;
+  letter-spacing: inherit;
+  -webkit-user-select: text;
+  user-select: text;
+  background: rgb(0 0 0 / 28%);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+/* It opens empty for someone who has no name yet. */
+.field input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+/* One ring, drawn over the border. */
+.field input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.field input[aria-invalid] {
+  border-color: var(--wrong);
+  outline-color: var(--wrong);
+}
+
+/* The browser's own turns grey on grey while the window is not in front. */
+.field input::selection {
+  color: #1a1817;
+  background: #f0d9b5;
+}
+
+.problem {
+  margin: 6px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--wrong);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.actions button {
+  min-width: 60px;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* 44px tall to press, counted from inside the border. */
+.actions button::after {
+  inset: -8px 0;
+}
+
+.actions button[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.7;
+}

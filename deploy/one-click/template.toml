@@ -1,0 +1,33 @@
+# Dokploy's half of docker-compose.yml: the two domains, and a value for each SERVICE_ setting.
+[variables]
+web_domain = "${domain}"
+auth_domain = "${domain}"
+db_password = "${password:32}"
+files_password = "${password:32}"
+keycloak_password = "${password:32}"
+first_admin_password = "${password:32}"
+invites_secret = "${password:32}"
+install_key = "${base64:32}"
+
+[config]
+env = [
+  "BOOTSTRAP_ADMIN_EMAIL=",
+  "SERVICE_URL_WEB=https://${web_domain}",
+  "SERVICE_URL_AUTH=https://${auth_domain}",
+  "SERVICE_PASSWORD_DB=${db_password}",
+  "SERVICE_PASSWORD_FILES=${files_password}",
+  "SERVICE_PASSWORD_KEYCLOAK=${keycloak_password}",
+  "SERVICE_PASSWORD_FIRSTADMIN=${first_admin_password}",
+  "SERVICE_PASSWORD_INVITES=${invites_secret}",
+  "SERVICE_REALBASE64_INSTALLKEY=${install_key}",
+]
+
+[[config.domains]]
+serviceName = "web"
+port = 3000
+host = "${web_domain}"
+
+[[config.domains]]
+serviceName = "auth"
+port = 8080
+host = "${auth_domain}"

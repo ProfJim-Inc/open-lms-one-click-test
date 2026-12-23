@@ -1,0 +1,28 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- range $component := list "api" "web" }}
+{{- $ctx := dict "root" $ "component" $component }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "open-lms.fullname" $ }}-{{ $component }}
+  labels:
+    {{- include "open-lms.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "open-lms.selectorLabels" $ctx | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: http
+      from:
+        {{- toYaml $.Values.networkPolicy.ingressFrom | nindent 8 }}
+        {{- if eq $component "api" }}
+        - podSelector:
+            matchLabels:
+              {{- include "open-lms.selectorLabels" (dict "root" $ "component" "web") | nindent 14 }}
+        {{- end }}
+{{- end }}
+{{- end }}

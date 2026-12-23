@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written sample: one SCO, SCORM 2004 4th Edition, no sequencing beyond a passing score. -->
+<manifest identifier="ladder-safety" version="1.0"
+  xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+  xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+  xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3"
+  xmlns:imsss="http://www.imsglobal.org/xsd/imsss">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 4th Edition</schemaversion>
+  </metadata>
+  <organizations default="ladder-safety-org">
+    <organization identifier="ladder-safety-org">
+      <title>Ladder Safety</title>
+      <item identifier="ladder-safety-item" identifierref="ladder-safety-resource">
+        <title>Ladder Safety</title>
+        <adlcp:timeLimitAction>continue,no message</adlcp:timeLimitAction>
+        <adlcp:dataFromLMS>theme=light</adlcp:dataFromLMS>
+        <adlcp:completionThreshold completedByMeasure="true" minProgressMeasure="0.9"/>
+        <imsss:sequencing>
+          <imsss:objectives>
+            <imsss:primaryObjective objectiveID="ladder-safety-quiz" satisfiedByMeasure="true">
+              <imsss:minNormalizedMeasure>0.8</imsss:minNormalizedMeasure>
+            </imsss:primaryObjective>
+          </imsss:objectives>
+        </imsss:sequencing>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="ladder-safety-resource" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="scripts/course.js"/>
+      <file href="media/intro.mp4"/>
+    </resource>
+  </resources>
+</manifest>

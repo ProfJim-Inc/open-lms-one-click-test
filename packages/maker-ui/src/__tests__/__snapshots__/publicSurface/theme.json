@@ -1,0 +1,1575 @@
+{
+  "breakpoints": {
+    "keys": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "values": {
+      "xs": 0,
+      "sm": 560,
+      "md": 760,
+      "lg": 1080,
+      "xl": 1180
+    },
+    "up": "[fn]",
+    "down": "[fn]",
+    "between": "[fn]",
+    "only": "[fn]",
+    "not": "[fn]",
+    "unit": "px"
+  },
+  "direction": "ltr",
+  "components": {
+    "MuiCard": {
+      "defaultProps": {
+        "variant": "outlined"
+      },
+      "styleOverrides": {
+        "root": {
+          "borderRadius": 20,
+          "backgroundColor": "transparent",
+          "backgroundImage": "linear-gradient(150deg, #FEFDFB, #FDFAF4)",
+          "border": "1px solid rgba(30, 124, 138, 0.18)",
+          "boxShadow": "none",
+          "&:has(.MuiCardActionArea-root:hover)": {
+            "borderColor": "#254f59"
+          },
+          "&:has(.MuiCardActionArea-root:focus-visible)": {
+            "borderColor": "#3d7f8f",
+            "boxShadow": "0px 0px 0px 3px #a8c4cb"
+          }
+        }
+      }
+    },
+    "MuiCardMedia": {
+      "styleOverrides": {
+        "root": {
+          "borderRadius": 16,
+          "margin": 4,
+          "width": "calc(100% - 8px)"
+        }
+      }
+    },
+    "MuiCardContent": {
+      "styleOverrides": {
+        "root": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": 4,
+          "padding": "16px 16px 20px",
+          "&:last-child": {
+            "paddingBottom": 20
+          }
+        }
+      }
+    },
+    "MuiCardActionArea": {
+      "styleOverrides": {
+        "root": {
+          "borderRadius": "inherit",
+          "& .MuiCardActionArea-focusHighlight": {
+            "background": "transparent"
+          },
+          "& .MuiCardMedia-root": {
+            "transition": "filter 0.2s ease"
+          },
+          "&:hover": {
+            "backgroundColor": "#f0ebe4",
+            "& .MuiCardMedia-root": {
+              "filter": "brightness(0.92)"
+            }
+          },
+          "&:focus-visible": {
+            "backgroundColor": "transparent"
+          },
+          "&:active": {
+            "backgroundColor": "#e6dfd1"
+          },
+          "&.Mui-disabled": {
+            "& .MuiCardMedia-root": {
+              "opacity": 0.5
+            }
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "& .MuiCardMedia-root": {
+              "transition": "none"
+            }
+          }
+        }
+      }
+    }
+  },
+  "palette": {
+    "mode": "light",
+    "primary": {
+      "main": "#10515A",
+      "light": "#1E7C8A",
+      "dark": "#0B3E45",
+      "contrastText": "#FDFBF7"
+    },
+    "secondary": {
+      "main": "#7E5F2C",
+      "light": "#E3C98E",
+      "dark": "#654C23",
+      "contrastText": "#FDFBF7"
+    },
+    "error": {
+      "main": "#A4361F",
+      "light": "#F9E8E1",
+      "dark": "#8C2E1A",
+      "contrastText": "#FDFBF7"
+    },
+    "success": {
+      "main": "#4F6A26",
+      "light": "#EEF2E1",
+      "dark": "#4F6A26",
+      "contrastText": "#FDFBF7"
+    },
+    "warning": {
+      "main": "#7E5F2C",
+      "light": "#F9EFD8",
+      "dark": "#654C23",
+      "contrastText": "#FDFBF7"
+    },
+    "info": {
+      "main": "#10515A",
+      "light": "#EDF3F2",
+      "dark": "#0B3E45",
+      "contrastText": "#FDFBF7"
+    },
+    "text": {
+      "primary": "#1A1D1C",
+      "secondary": "#5B605E",
+      "disabled": "#8F8672"
+    },
+    "background": {
+      "default": "#FCF6EC",
+      "paper": "#FBF8F1"
+    },
+    "divider": "#E4DED2",
+    "common": {
+      "white": "#FFFFFF",
+      "black": "#1A1D1C"
+    },
+    "action": {
+      "hover": "rgba(16, 81, 90, 0.08)",
+      "selected": "#EDF3F2",
+      "disabled": "#8F8672",
+      "disabledBackground": "#F2EBDD",
+      "focus": "rgba(16, 81, 90, 0.14)",
+      "active": "rgba(0, 0, 0, 0.54)",
+      "hoverOpacity": 0.04,
+      "selectedOpacity": 0.08,
+      "disabledOpacity": 0.38,
+      "focusOpacity": 0.12,
+      "activatedOpacity": 0.12
+    },
+    "grey": {
+      "50": "#fafafa",
+      "100": "#f5f5f5",
+      "200": "#eeeeee",
+      "300": "#e0e0e0",
+      "400": "#bdbdbd",
+      "500": "#9e9e9e",
+      "600": "#757575",
+      "700": "#616161",
+      "800": "#424242",
+      "900": "#212121",
+      "A100": "#f5f5f5",
+      "A200": "#eeeeee",
+      "A400": "#bdbdbd",
+      "A700": "#616161"
+    },
+    "contrastThreshold": 3,
+    "getContrastText": "[fn]",
+    "augmentColor": "[fn]",
+    "tonalOffset": 0.2
+  },
+  "spacing": "[fn]",
+  "shape": {
+    "borderRadius": 8
+  },
+  "typography": {
+    "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+    "fontWeightRegular": 400,
+    "fontWeightMedium": 500,
+    "fontWeightBold": 600,
+    "display": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "48px",
+      "fontWeight": 500,
+      "lineHeight": 1.08,
+      "letterSpacing": "-1.92px"
+    },
+    "pageTitle": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "36px",
+      "fontWeight": 500,
+      "lineHeight": 1.15,
+      "letterSpacing": "-1.08px"
+    },
+    "sectionTitle": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "24px",
+      "fontWeight": 500,
+      "lineHeight": 1.2,
+      "letterSpacing": "-0.48px"
+    },
+    "sectionHeader": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "18px",
+      "fontWeight": 500,
+      "lineHeight": 1.2,
+      "letterSpacing": "-0.36px"
+    },
+    "cardTitle": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "17px",
+      "fontWeight": 500,
+      "lineHeight": 1.25,
+      "letterSpacing": "-0.34px"
+    },
+    "bodyLg": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "17px",
+      "fontWeight": 450,
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "body": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": 450,
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "bodySm": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 450,
+      "lineHeight": 1.45,
+      "letterSpacing": "0px"
+    },
+    "buttonLg": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "-0.15px"
+    },
+    "buttonMd": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "-0.14px"
+    },
+    "buttonSm": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "-0.13px"
+    },
+    "label": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "lineHeight": 1.3,
+      "letterSpacing": "0px"
+    },
+    "chip": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "0px"
+    },
+    "caption": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": 450,
+      "lineHeight": 1.4,
+      "letterSpacing": "0px"
+    },
+    "eyebrow": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "12px",
+      "fontWeight": 600,
+      "lineHeight": 1.4,
+      "letterSpacing": "1.68px",
+      "textTransform": "uppercase"
+    },
+    "micro": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "11px",
+      "fontWeight": 600,
+      "lineHeight": 1.2,
+      "letterSpacing": "1.1px",
+      "textTransform": "uppercase"
+    },
+    "fieldValue": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": 450,
+      "lineHeight": 1.4,
+      "letterSpacing": "0px"
+    },
+    "fieldLabel": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": 500,
+      "lineHeight": 1.2,
+      "letterSpacing": "0px"
+    },
+    "fieldHelper": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "12px",
+      "fontWeight": 450,
+      "lineHeight": 1.35,
+      "letterSpacing": "0px"
+    },
+    "display1": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "48px",
+      "fontWeight": 500,
+      "lineHeight": 1.08,
+      "letterSpacing": "-1.92px"
+    },
+    "display2": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "36px",
+      "fontWeight": 500,
+      "lineHeight": 1.15,
+      "letterSpacing": "-1.08px"
+    },
+    "heading1": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "24px",
+      "fontWeight": 500,
+      "lineHeight": 1.2,
+      "letterSpacing": "-0.48px"
+    },
+    "heading2": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "17px",
+      "fontWeight": 500,
+      "lineHeight": 1.25,
+      "letterSpacing": "-0.34px"
+    },
+    "heading3": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "lineHeight": 1.3,
+      "letterSpacing": "0px"
+    },
+    "bodyM": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": 450,
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "bodyXs": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": 450,
+      "lineHeight": 1.4,
+      "letterSpacing": "0px"
+    },
+    "buttonText": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "-0.14px"
+    },
+    "text16": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": 450,
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "h1": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "48px",
+      "fontWeight": 500,
+      "lineHeight": 1.08,
+      "letterSpacing": "-1.92px"
+    },
+    "h2": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "36px",
+      "fontWeight": 500,
+      "lineHeight": 1.15,
+      "letterSpacing": "-1.08px"
+    },
+    "h3": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "24px",
+      "fontWeight": 500,
+      "lineHeight": 1.2,
+      "letterSpacing": "-0.48px"
+    },
+    "h4": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "18px",
+      "fontWeight": 500,
+      "lineHeight": 1.2,
+      "letterSpacing": "-0.36px"
+    },
+    "h5": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "17px",
+      "fontWeight": 500,
+      "lineHeight": 1.25,
+      "letterSpacing": "-0.34px"
+    },
+    "h6": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "lineHeight": 1.3,
+      "letterSpacing": "0px"
+    },
+    "subtitle1": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "17px",
+      "fontWeight": 450,
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "subtitle2": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "lineHeight": 1.3,
+      "letterSpacing": "0px"
+    },
+    "body1": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": 450,
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "body2": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 450,
+      "lineHeight": 1.45,
+      "letterSpacing": "0px"
+    },
+    "button": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "-0.14px",
+      "textTransform": "none"
+    },
+    "overline": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "12px",
+      "fontWeight": 600,
+      "lineHeight": 1.4,
+      "letterSpacing": "1.68px",
+      "textTransform": "uppercase"
+    },
+    "statValue": {
+      "fontFamily": "\"Inter Variable\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": 500,
+      "lineHeight": 1.15,
+      "letterSpacing": "-0.6px",
+      "fontVariantNumeric": "tabular-nums",
+      "@media (max-width:759.95px)": {
+        "fontSize": "24px"
+      }
+    },
+    "htmlFontSize": 16,
+    "pxToRem": "[fn]",
+    "fontSize": 14,
+    "fontWeightLight": 300,
+    "inherit": {
+      "fontFamily": "inherit",
+      "fontWeight": "inherit",
+      "fontSize": "inherit",
+      "lineHeight": "inherit",
+      "letterSpacing": "inherit"
+    }
+  },
+  "shadows": [
+    "none",
+    "0 1px 2px rgba(26, 29, 28, 0.05), 0 8px 16px -12px rgba(126, 95, 44, 0.3)",
+    "0 1px 2px rgba(26, 29, 28, 0.05), 0 8px 16px -12px rgba(126, 95, 44, 0.3)",
+    "0 2px 6px -2px rgba(101, 76, 35, 0.16), 0 12px 24px -12px rgba(169, 128, 62, 0.32)",
+    "0 2px 6px -2px rgba(101, 76, 35, 0.16), 0 12px 24px -12px rgba(169, 128, 62, 0.32)",
+    "0 2px 6px -2px rgba(101, 76, 35, 0.16), 0 12px 24px -12px rgba(169, 128, 62, 0.32)",
+    "0 2px 6px -2px rgba(101, 76, 35, 0.16), 0 12px 24px -12px rgba(169, 128, 62, 0.32)",
+    "0 2px 6px -2px rgba(101, 76, 35, 0.16), 0 12px 24px -12px rgba(169, 128, 62, 0.32)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+    "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)"
+  ],
+  "transitions": {
+    "duration": {
+      "shortest": 150,
+      "shorter": 150,
+      "short": 150,
+      "standard": 250,
+      "complex": 520,
+      "enteringScreen": 250,
+      "leavingScreen": 150
+    },
+    "easing": {
+      "easeInOut": "cubic-bezier(0.2, 0, 0, 1)",
+      "easeOut": "cubic-bezier(0.2, 0, 0, 1)",
+      "easeIn": "cubic-bezier(0.2, 0, 0, 1)",
+      "sharp": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "getAutoHeightDuration": "[fn]",
+    "create": "[fn]"
+  },
+  "maker": {
+    "surface": {
+      "page": "#FCF6EC",
+      "card": "#FBF8F1",
+      "cardFrost": "rgba(250, 247, 242, 0.72)",
+      "inset": "#F2EBDD",
+      "overlay": "#FDFBF7",
+      "field": "rgba(255, 255, 255, 0.72)",
+      "muted": "#E4DED2",
+      "action": "#10515A",
+      "actionHover": "#0B3E45",
+      "actionPressed": "#0A363C",
+      "actionSecondary": "#FFFFFF",
+      "actionSecondaryHover": "#E3EEF0",
+      "actionSecondaryPressed": "#D3E3E6",
+      "tertiaryHover": "rgba(16, 81, 90, 0.08)",
+      "tertiaryPressed": "rgba(16, 81, 90, 0.14)",
+      "selected": "#10515A",
+      "selectedSubtle": "#EDF3F2",
+      "discovery": "#F9F4E8",
+      "disabled": "#F2EBDD",
+      "inverse": "#10444B",
+      "inverseHover": "#0B3E45",
+      "inversePressed": "#0A363C",
+      "translucent": "rgba(26, 29, 28, 0.6)",
+      "translucentHover": "rgba(26, 29, 28, 0.7)",
+      "translucentPressed": "rgba(26, 29, 28, 0.8)",
+      "scrim": "rgba(26, 29, 28, 0.5)"
+    },
+    "text": {
+      "primary": "#1A1D1C",
+      "secondary": "#5B605E",
+      "placeholder": "#6B6457",
+      "onAction": "#FDFBF7",
+      "disabled": "#8F8672",
+      "link": "#10515A",
+      "linkHover": "#7E5F2C"
+    },
+    "border": {
+      "default": "#E4DED2",
+      "bold": "#8F8672",
+      "input": "#948B78",
+      "selected": "#10515A",
+      "focused": "#10515A",
+      "disabled": "rgba(0, 0, 0, 0)",
+      "danger": "#A4361F",
+      "success": "#4F6A26",
+      "discoverySubtle": "#E3C98E",
+      "inverse": "rgba(253, 251, 247, 0.6)",
+      "onDark": "rgba(253, 251, 247, 0.16)",
+      "focusedOnDark": "#FDFBF7",
+      "selectedOnDark": "#FDFBF7"
+    },
+    "borderWidth": {
+      "default": 1,
+      "selected": 2,
+      "focused": 2
+    },
+    "ring": {
+      "focused": "0 0 0 3px rgba(16, 81, 90, 0.16)",
+      "danger": "0 0 0 3px rgba(164, 54, 31, 0.1)",
+      "ai": "0 0 0 3px rgba(169, 128, 62, 0.24)",
+      "dangerFocused": "0 0 0 3px rgba(164, 54, 31, 0.16)"
+    },
+    "status": {
+      "info": {
+        "fg": "#10515A",
+        "bg": "#EDF3F2",
+        "border": "#1E7C8A",
+        "solid": "#10515A",
+        "onSolid": "#FDFBF7"
+      },
+      "success": {
+        "fg": "#4F6A26",
+        "bg": "#EEF2E1",
+        "border": "#6F8F3A",
+        "solid": "#4F6A26",
+        "onSolid": "#FDFBF7",
+        "onDark": "#B7D08A"
+      },
+      "warning": {
+        "fg": "#7E5F2C",
+        "bg": "#F9EFD8",
+        "border": "#A9803E",
+        "solid": "#7E5F2C",
+        "onSolid": "#FDFBF7"
+      },
+      "error": {
+        "fg": "#A4361F",
+        "bg": "#F9E8E1",
+        "border": "#A4361F",
+        "solid": "#A4361F",
+        "onSolid": "#FDFBF7",
+        "onDark": "#F2A58E"
+      },
+      "neutral": {
+        "fg": "#3D4644",
+        "bg": "#F2EBDD",
+        "border": "#8F8672",
+        "solid": "#3D4644",
+        "onSolid": "#FDFBF7"
+      }
+    },
+    "ai": {
+      "suggestionFill": "#FBF1DE",
+      "suggestionFillHover": "#F8EBD0",
+      "changeMark": "rgba(169, 128, 62, 0.22)"
+    },
+    "corner": {
+      "controlXs": 6,
+      "controlSm": 8,
+      "controlMd": 10,
+      "controlLg": 12,
+      "buttonGroup": 10,
+      "default": 8,
+      "tooltip": 10,
+      "overlay": 12,
+      "container": 16,
+      "pill": 999,
+      "checkbox": 4,
+      "checkboxFocus": 6
+    },
+    "space": {
+      "xxs": 4,
+      "xs": 8,
+      "sm": 12,
+      "md": 16,
+      "lg": 24,
+      "xl": 32
+    },
+    "controlHeight": {
+      "xs": 24,
+      "sm": 32,
+      "md": 40,
+      "lg": 48,
+      "input": 44
+    },
+    "controlPaddingX": {
+      "sm": 12,
+      "md": 16,
+      "lg": 24
+    },
+    "iconSize": {
+      "xs": 16,
+      "sm": 18,
+      "md": 20,
+      "lg": 24
+    },
+    "shadows": {
+      "actionSecondary": "inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 14px -6px rgba(126, 95, 44, 0.26)",
+      "actionSecondaryHover": "inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(126, 95, 44, 0.36)",
+      "actionSecondaryPressed": "inset 0 2px 4px rgba(126, 95, 44, 0.22)",
+      "actionDanger": "inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px -6px rgba(164, 54, 31, 0.45)",
+      "actionDangerHover": "inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px -8px rgba(164, 54, 31, 0.5)",
+      "soft": "0 1px 2px rgba(26, 29, 28, 0.05), 0 8px 16px -12px rgba(126, 95, 44, 0.3)",
+      "softHover": "0 1px 2px rgba(26, 29, 28, 0.06), 0 12px 22px -12px rgba(126, 95, 44, 0.38)",
+      "inset": "inset 0 1px 2px rgba(101, 76, 35, 0.14)",
+      "raised": "0 2px 6px -2px rgba(101, 76, 35, 0.16), 0 12px 24px -12px rgba(169, 128, 62, 0.32)",
+      "elevated": "0 10px 24px -16px rgba(101, 76, 35, 0.14), 0 34px 72px -36px rgba(169, 128, 62, 0.3)",
+      "overlay": "0 4px 12px -4px rgba(101, 76, 35, 0.16), 0 24px 48px -16px rgba(169, 128, 62, 0.36)",
+      "popover": "0 18px 36px -18px rgba(26, 29, 28, 0.35), 0 2px 6px rgba(26, 29, 28, 0.06)",
+      "chipRaised": "inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 10px -5px rgba(101, 76, 35, 0.32)",
+      "actionPrimary": "inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 14px -6px rgba(16, 81, 90, 0.5)",
+      "actionPrimaryHover": "inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px -8px rgba(16, 81, 90, 0.55)",
+      "actionPrimaryPressed": "inset 0 1px 2px rgba(10, 54, 60, 0.4)"
+    },
+    "gradients": {
+      "actionSecondary": "linear-gradient(180deg, #FFFFFF 0%, #F8F3EA 100%)",
+      "actionSecondaryHover": "linear-gradient(180deg, #FFFFFF 0%, #FCF9F3 100%)",
+      "actionSecondaryPressed": "linear-gradient(180deg, #ECE3D2 0%, #F4EEE4 100%)",
+      "actionDanger": "linear-gradient(180deg, #B0402A 0%, #A4361F 100%)",
+      "actionDangerHover": "linear-gradient(180deg, #B84630 0%, #AC3B23 100%)",
+      "actionDangerPressed": "linear-gradient(180deg, #6E2313 0%, #8A2C18 100%)",
+      "actionPrimary": "linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%)",
+      "actionPrimaryHover": "linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%)",
+      "actionPrimaryPressed": "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.18) 100%)"
+    },
+    "focusRing": {
+      "width": 2,
+      "offset": 2
+    },
+    "motion": {
+      "duration": {
+        "quick": 150,
+        "open": 250,
+        "reveal": 520,
+        "flag": 1800
+      },
+      "easing": {
+        "standard": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "delay": {
+        "tooltip": 400,
+        "preview": 250
+      }
+    },
+    "rail": {
+      "bg": "#10444B",
+      "gradient": "linear-gradient(180deg, #10515A 0%, #0B3E45 60%, #0A363C 100%)",
+      "border": "#0B3E45",
+      "raisedShadow": "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 36px -18px rgba(10, 54, 60, 0.7), 0 4px 10px -4px rgba(10, 54, 60, 0.35)",
+      "tile": "rgba(253, 251, 247, 0.07)",
+      "tileHover": "rgba(253, 251, 247, 0.13)",
+      "tilePressed": "rgba(253, 251, 247, 0.18)",
+      "tileSelected": "#1E7C8A",
+      "tileSelectedHover": "#228896",
+      "tileSelectedGradient": "linear-gradient(180deg, #1E7C8A 0%, #15626D 100%)",
+      "tileSelectedShadow": "inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -8px rgba(10, 54, 60, 0.8)",
+      "label": "#C9D4D6",
+      "separator": "rgba(169, 203, 206, 0.22)"
+    },
+    "input": {
+      "color": {
+        "fill": "#FBF7F0",
+        "fillHover": "#FDFBF7",
+        "fillFocus": "#FFFFFF",
+        "readonlyFill": "#F7F2EA",
+        "disabledFill": "#F1EFEA",
+        "disabledText": "#9A968E",
+        "text": "#1A1D1C",
+        "placeholder": "#6B6457",
+        "label": "#1A1D1C",
+        "helper": "#5B605E",
+        "icon": "#3D4644",
+        "messageError": "#A4361F",
+        "messageSuccess": "#4F6A26",
+        "messageWarning": "#7A4E0E",
+        "optionHover": "rgba(169, 128, 62, 0.1)",
+        "optionSelected": "linear-gradient(180deg, #EEF5F4 0%, #DFECEB 100%)",
+        "optionSelectedFlat": "#E6F0EF",
+        "optionSelectedText": "#0B3E45",
+        "toggleOff": "#F2EBDD",
+        "toggleOffHover": "#E9DFCB",
+        "toggleOn": "#10515A",
+        "toggleOnHover": "#0B3E45",
+        "toggleOnDisabled": "#C9D4D6",
+        "rangeFill": "#10515A",
+        "rangeTrack": "#948B78",
+        "uploadProgress": "#10515A",
+        "lozengeInfoFill": "#DFECEB",
+        "lozengeInfoText": "#0B3E45",
+        "rangeDisabled": "#C9C5BC",
+        "dragoverFill": "#EEF5F4"
+      },
+      "radius": {
+        "input": 12,
+        "popover": 12,
+        "item": 8
+      },
+      "spacing": {
+        "gap": 8,
+        "paddingX": 12,
+        "popoverPadding": 4
+      },
+      "size": {
+        "height": 44,
+        "maxHeight": "50vh",
+        "composerMinHeight": 96,
+        "fieldXs": 75,
+        "fieldS": 150,
+        "fieldM": 250,
+        "fieldL": 350,
+        "fieldXl": 500,
+        "fieldFullMin": 280,
+        "optionHeight": 40,
+        "uploadTile": 96,
+        "refineButtonHeight": 32,
+        "targetMin": 24,
+        "toggleWidth": 40,
+        "rangeThumb": 18
+      }
+    },
+    "chip": {
+      "reference": {
+        "height": 32,
+        "fill": "linear-gradient(180deg, #FFFFFF, #F8F3EA)",
+        "border": "#8F8672",
+        "text": "#0B3E45",
+        "avatar": 24
+      },
+      "mention": {
+        "height": 24,
+        "fill": "#F2EBDD",
+        "text": "#0B3E45"
+      }
+    },
+    "ground": {
+      "pattern": {
+        "base": "#FCF6EC",
+        "image": "pattern-walkthrough.jpg",
+        "tileWidth": 1440,
+        "tileHeight": 1000
+      }
+    },
+    "lozenge": {
+      "neutral": {
+        "bg": "#E4DED2",
+        "fg": "#3D4644",
+        "border": "#C9C2B2"
+      },
+      "info": {
+        "bg": "#CFE3E2",
+        "fg": "#10444B",
+        "border": "#A9CBCE"
+      },
+      "success": {
+        "bg": "#DCE8CB",
+        "fg": "#435C1E",
+        "border": "#B7CB94"
+      },
+      "warning": {
+        "bg": "#F1DFB6",
+        "fg": "#6B440C",
+        "border": "#E3C98E"
+      },
+      "error": {
+        "bg": "#F2D2C7",
+        "fg": "#7E2815",
+        "border": "#E5AE9C"
+      }
+    },
+    "scale": {
+      "teal": {
+        "50": "#EDF3F2",
+        "100": "#C9D4D6",
+        "200": "#A9CBCE",
+        "300": "#1E7C8A",
+        "400": "#1A6670",
+        "500": "#15626D",
+        "600": "#10515A",
+        "700": "#0B3E45",
+        "800": "#10444B",
+        "900": "#0A363C"
+      },
+      "gold": {
+        "50": "#F9F4E8",
+        "100": "#F1E4C7",
+        "200": "#E3C98E",
+        "300": "#E2BC6A",
+        "400": "#D9A73E",
+        "500": "#C9A15C",
+        "600": "#A9803E",
+        "700": "#7E5F2C",
+        "800": "#654C23"
+      },
+      "ink": {
+        "600": "#5B605E",
+        "700": "#3D4644",
+        "900": "#1A1D1C"
+      },
+      "stone": {
+        "200": "#E4DED2",
+        "300": "#C9C2B2",
+        "400": "#B9B29F",
+        "500": "#8F8672",
+        "600": "#6B6457"
+      },
+      "paper": {
+        "50": "#FDFBF7",
+        "100": "#FBF8F1",
+        "200": "#FCF6EC",
+        "300": "#F7F2EA",
+        "400": "#F2EBDD",
+        "white": "#FFFFFF"
+      },
+      "error": {
+        "50": "#F9E8E1",
+        "700": "#A4361F",
+        "800": "#8C2E1A"
+      },
+      "success": {
+        "50": "#EEF2E1",
+        "500": "#6F8F3A",
+        "700": "#4F6A26"
+      }
+    },
+    "additive": {
+      "statTint": {
+        "lilac": {
+          "bg": "#EEE8F6",
+          "fg": "#4F3F7A"
+        }
+      },
+      "breakpoints": {
+        "xs": 0,
+        "sm": 560,
+        "md": 760,
+        "lg": 1080,
+        "xl": 1180
+      },
+      "actionGradients": {
+        "actionSecondary": "linear-gradient(180deg, #FFFFFF 0%, #F8F3EA 100%)",
+        "actionSecondaryHover": "linear-gradient(180deg, #FFFFFF 0%, #FCF9F3 100%)",
+        "actionSecondaryPressed": "linear-gradient(180deg, #ECE3D2 0%, #F4EEE4 100%)",
+        "actionDanger": "linear-gradient(180deg, #B0402A 0%, #A4361F 100%)",
+        "actionDangerHover": "linear-gradient(180deg, #B84630 0%, #AC3B23 100%)",
+        "actionDangerPressed": "linear-gradient(180deg, #6E2313 0%, #8A2C18 100%)"
+      },
+      "actionShadows": {
+        "actionSecondary": "inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 14px -6px rgba(126, 95, 44, 0.26)",
+        "actionSecondaryHover": "inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(126, 95, 44, 0.36)",
+        "actionSecondaryPressed": "inset 0 2px 4px rgba(126, 95, 44, 0.22)",
+        "actionDanger": "inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px -6px rgba(164, 54, 31, 0.45)",
+        "actionDangerHover": "inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px -8px rgba(164, 54, 31, 0.5)"
+      },
+      "actionBorder": {
+        "danger": "#6E2313"
+      },
+      "lozenge": {
+        "neutral": {
+          "bg": "#E4DED2",
+          "fg": "#3D4644",
+          "border": "#C9C2B2"
+        },
+        "info": {
+          "bg": "#CFE3E2",
+          "fg": "#10444B",
+          "border": "#A9CBCE"
+        },
+        "success": {
+          "bg": "#DCE8CB",
+          "fg": "#435C1E",
+          "border": "#B7CB94"
+        },
+        "warning": {
+          "bg": "#F1DFB6",
+          "fg": "#6B440C",
+          "border": "#E3C98E"
+        },
+        "error": {
+          "bg": "#F2D2C7",
+          "fg": "#7E2815",
+          "border": "#E5AE9C"
+        }
+      },
+      "overlay": {
+        "dialogWidth": {
+          "sm": 400,
+          "md": 480,
+          "lg": 720,
+          "xl": 1100
+        },
+        "askWidth": 440,
+        "drawerWidth": {
+          "sm": 400,
+          "md": 560,
+          "lg": 720
+        },
+        "menuMinWidth": 220,
+        "toastMaxWidth": 360,
+        "tooltipMaxWidth": 240,
+        "viewportGap": 16
+      },
+      "scrollbar": {
+        "size": 8,
+        "thumb": "#C2BEB4",
+        "track": "rgba(190, 190, 190, 0.2)",
+        "radius": 9999
+      },
+      "skeleton": {
+        "highlight": "#EEE8DD"
+      },
+      "swatch": {
+        "edge": "rgba(26, 29, 28, 0.12)"
+      },
+      "colourThumb": {
+        "fill": "#FFFFFF",
+        "shade": "0 0 0 1px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.3)",
+        "hue": "0 0 0 1px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.3)"
+      },
+      "fieldHover": {
+        "edge": "#6B6457"
+      },
+      "filterActive": {
+        "bg": "#EDF3F2",
+        "fg": "#0B3E45",
+        "edge": "#10515A"
+      },
+      "notice": {
+        "info": {
+          "bg": "#EDF3F2",
+          "bar": "#10515A"
+        },
+        "warning": {
+          "bg": "#F9EFD8",
+          "bar": "#7E5F2C"
+        },
+        "neutral": {
+          "bg": "#F2EBDD",
+          "bar": "#3D4644"
+        }
+      },
+      "shell": {
+        "frame": 16,
+        "railWidth": 90,
+        "railItemWidth": 74,
+        "sidebarWidth": 256,
+        "wideMin": 1400,
+        "topbarHeight": 64,
+        "phoneBarHeight": 56,
+        "phoneBarHeightShort": 48,
+        "shortMax": 499.95,
+        "drawerWidth": 320,
+        "drawerWidthShort": 520,
+        "drawerRowHeight": 52,
+        "flyoutWidth": 320,
+        "groundSeamMask": "repeating-linear-gradient(180deg, #000 0, transparent 12%, transparent 88%, #000 100%)",
+        "gutter": "clamp(24px, 2.5vw, 48px)",
+        "contentMax": 1128,
+        "wide": {
+          "titleSize": 44,
+          "titleLine": 1.1,
+          "gap": 36
+        },
+        "page": {
+          "top": 48,
+          "topUnderBar": 24,
+          "bottom": 72,
+          "phone": {
+            "top": 24,
+            "side": 20,
+            "sideSmall": 16,
+            "bottom": 40,
+            "gap": 24
+          },
+          "short": {
+            "top": 18,
+            "side": 24,
+            "bottom": 28,
+            "gap": 18
+          }
+        },
+        "onRail": "#FDFBF7",
+        "rail": {
+          "barTop": "#10515A",
+          "barBottom": "#0B3E45",
+          "mark": "#1E7C8A"
+        },
+        "railLabel": {
+          "fontSize": 12,
+          "lineHeight": 1.2
+        },
+        "badge": {
+          "size": 18,
+          "fontSize": 11
+        },
+        "pageTitleCompact": {
+          "fontSize": 28,
+          "letterSpacing": -0.84
+        }
+      },
+      "splash": {
+        "glow": "rgba(243, 234, 209, 0.9)",
+        "glowMid": "rgba(243, 234, 209, 0.35)",
+        "glowEdge": "rgba(243, 234, 209, 0)",
+        "ring": "rgba(138, 122, 90, 0.35)",
+        "ping": "rgba(138, 122, 90, 0.45)",
+        "orbit": [
+          "#E6C86B",
+          "#B8A98A",
+          "#87B2BC"
+        ],
+        "mark": {
+          "plate": "#FFFFFF",
+          "bronze": "#AD8C57",
+          "sand": "#D7D2BF",
+          "gold": "#F4C107",
+          "teal": "#10505A"
+        }
+      },
+      "typeRoles": {
+        "statValue": {
+          "fontSize": 28,
+          "fontWeight": 500,
+          "lineHeight": 1.15,
+          "letterSpacing": -0.6,
+          "fontVariantNumeric": "tabular-nums",
+          "compact": {
+            "below": "md",
+            "fontSize": 24
+          }
+        }
+      },
+      "motionExtras": {
+        "duration": {
+          "shimmer": 2800
+        },
+        "stagger": 50,
+        "rise": 10,
+        "easing": {
+          "emphasised": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "decelerate": "cubic-bezier(0, 0, 0.2, 1)",
+          "shimmer": "cubic-bezier(0.45, 0, 0.55, 1)"
+        }
+      },
+      "card": {
+        "surface": "linear-gradient(150deg, #FEFDFB, #FDFAF4)",
+        "surfaceHover": "#f0ebe4",
+        "surfacePressed": "#e6dfd1",
+        "edge": "rgba(30, 124, 138, 0.18)",
+        "edgeHover": "#254f59",
+        "edgeFocus": "#3d7f8f",
+        "corner": 20,
+        "focusRing": "0px 0px 0px 3px #a8c4cb",
+        "media": {
+          "hoverFilter": "brightness(0.92)",
+          "disabledOpacity": 0.5,
+          "transition": "filter 0.2s ease"
+        },
+        "contentPaddingBottom": 20,
+        "iconTile": {
+          "fill": "#d5e2e5",
+          "ink": "#254f59"
+        },
+        "mediaBand": {
+          "fill": "#f7f3eb",
+          "spinner": "#7a7a7a"
+        }
+      },
+      "appScale": {
+        "teal": {
+          "25": "#d5e2e5",
+          "50": "#a8c4cb",
+          "100": "#87b2bc",
+          "200": "#659faa",
+          "400": "#3d7f8f",
+          "600": "#254f59",
+          "800": "#173540",
+          "900": "#0b2329"
+        },
+        "gold": {
+          "50": "#f3ead1",
+          "100": "#e6d8b5",
+          "200": "#e6c86b",
+          "400": "#ecc343",
+          "600": "#d4a72c",
+          "800": "#b88e1f",
+          "900": "#9a7412"
+        },
+        "earth": {
+          "25": "#fefbf6",
+          "50": "#f7f3eb",
+          "75": "#f0ebe4",
+          "100": "#e6dfd1",
+          "200": "#d6ccb8",
+          "400": "#b8a98a",
+          "600": "#8a7a5a",
+          "800": "#6e5f45",
+          "900": "#4e3f26"
+        },
+        "neutral": {
+          "0": "#ffffff",
+          "50": "#f7f7f7",
+          "100": "#eeeeee",
+          "200": "#e0e0e0",
+          "300": "#c7c7c7",
+          "400": "#a0a0a0",
+          "500": "#7a7a7a",
+          "600": "#5c5c5c",
+          "700": "#404040",
+          "800": "#2b2b2b",
+          "900": "#1a1a1a",
+          "1000": "#000000"
+        },
+        "coral": {
+          "50": "#fbe9e5",
+          "200": "#f3b8a8",
+          "400": "#e98c75",
+          "500": "#e1755a",
+          "700": "#c65a42",
+          "900": "#c65a42"
+        },
+        "sage": {
+          "50": "#f1f5e8",
+          "200": "#d7e2b5",
+          "400": "#bccd8f",
+          "500": "#afbd7c",
+          "600": "#719e18",
+          "700": "#8e9f5e",
+          "900": "#5a6a3a"
+        },
+        "sky": {
+          "50": "#eaf3f6",
+          "200": "#bfd6df",
+          "400": "#9fc2cf",
+          "500": "#87b2c0",
+          "700": "#5f8f9d",
+          "900": "#2f5964"
+        },
+        "blue": {
+          "600": "#1a66c2",
+          "800": "#12498f"
+        }
+      },
+      "designColour": {
+        "paper500": "#F2E7D2",
+        "goldSheen": {
+          "top": "#F6DF94",
+          "bottom": "#F3D57E"
+        },
+        "edgeFrost": "rgba(143, 134, 114, 0.42)",
+        "edgeGlass": "rgba(16, 81, 90, 0.22)",
+        "glass": "rgba(247, 244, 241, 0.4)",
+        "glassInset": "rgba(255, 255, 255, 0.5)",
+        "scrimSoft": "rgba(26, 29, 28, 0.42)"
+      },
+      "extraStep": {
+        "space": {
+          "hair": 2,
+          "xxl": 48,
+          "xxxl": 64
+        },
+        "corner": {
+          "panel": 20
+        }
+      }
+    }
+  },
+  "containerQueries": "[fn]",
+  "applyStyles": "[fn]",
+  "unstable_sxConfig": {
+    "border": {
+      "themeKey": "borders",
+      "transform": "[fn]"
+    },
+    "borderTop": {
+      "themeKey": "borders",
+      "transform": "[fn]"
+    },
+    "borderRight": {
+      "themeKey": "borders",
+      "transform": "[fn]"
+    },
+    "borderBottom": {
+      "themeKey": "borders",
+      "transform": "[fn]"
+    },
+    "borderLeft": {
+      "themeKey": "borders",
+      "transform": "[fn]"
+    },
+    "borderColor": {
+      "themeKey": "palette"
+    },
+    "borderTopColor": {
+      "themeKey": "palette"
+    },
+    "borderRightColor": {
+      "themeKey": "palette"
+    },
+    "borderBottomColor": {
+      "themeKey": "palette"
+    },
+    "borderLeftColor": {
+      "themeKey": "palette"
+    },
+    "outline": {
+      "themeKey": "borders",
+      "transform": "[fn]"
+    },
+    "outlineColor": {
+      "themeKey": "palette"
+    },
+    "borderRadius": {
+      "themeKey": "shape.borderRadius",
+      "style": "[fn]"
+    },
+    "color": {
+      "themeKey": "palette",
+      "transform": "[fn]"
+    },
+    "bgcolor": {
+      "themeKey": "palette",
+      "cssProperty": "backgroundColor",
+      "transform": "[fn]"
+    },
+    "backgroundColor": {
+      "themeKey": "palette",
+      "transform": "[fn]"
+    },
+    "p": {
+      "style": "[fn]"
+    },
+    "pt": {
+      "style": "[fn]"
+    },
+    "pr": {
+      "style": "[fn]"
+    },
+    "pb": {
+      "style": "[fn]"
+    },
+    "pl": {
+      "style": "[fn]"
+    },
+    "px": {
+      "style": "[fn]"
+    },
+    "py": {
+      "style": "[fn]"
+    },
+    "padding": {
+      "style": "[fn]"
+    },
+    "paddingTop": {
+      "style": "[fn]"
+    },
+    "paddingRight": {
+      "style": "[fn]"
+    },
+    "paddingBottom": {
+      "style": "[fn]"
+    },
+    "paddingLeft": {
+      "style": "[fn]"
+    },
+    "paddingX": {
+      "style": "[fn]"
+    },
+    "paddingY": {
+      "style": "[fn]"
+    },
+    "paddingInline": {
+      "style": "[fn]"
+    },
+    "paddingInlineStart": {
+      "style": "[fn]"
+    },
+    "paddingInlineEnd": {
+      "style": "[fn]"
+    },
+    "paddingBlock": {
+      "style": "[fn]"
+    },
+    "paddingBlockStart": {
+      "style": "[fn]"
+    },
+    "paddingBlockEnd": {
+      "style": "[fn]"
+    },
+    "m": {
+      "style": "[fn]"
+    },
+    "mt": {
+      "style": "[fn]"
+    },
+    "mr": {
+      "style": "[fn]"
+    },
+    "mb": {
+      "style": "[fn]"
+    },
+    "ml": {
+      "style": "[fn]"
+    },
+    "mx": {
+      "style": "[fn]"
+    },
+    "my": {
+      "style": "[fn]"
+    },
+    "margin": {
+      "style": "[fn]"
+    },
+    "marginTop": {
+      "style": "[fn]"
+    },
+    "marginRight": {
+      "style": "[fn]"
+    },
+    "marginBottom": {
+      "style": "[fn]"
+    },
+    "marginLeft": {
+      "style": "[fn]"
+    },
+    "marginX": {
+      "style": "[fn]"
+    },
+    "marginY": {
+      "style": "[fn]"
+    },
+    "marginInline": {
+      "style": "[fn]"
+    },
+    "marginInlineStart": {
+      "style": "[fn]"
+    },
+    "marginInlineEnd": {
+      "style": "[fn]"
+    },
+    "marginBlock": {
+      "style": "[fn]"
+    },
+    "marginBlockStart": {
+      "style": "[fn]"
+    },
+    "marginBlockEnd": {
+      "style": "[fn]"
+    },
+    "displayPrint": {
+      "cssProperty": false,
+      "transform": "[fn]"
+    },
+    "display": {},
+    "overflow": {},
+    "textOverflow": {},
+    "visibility": {},
+    "whiteSpace": {},
+    "flexBasis": {},
+    "flexDirection": {},
+    "flexWrap": {},
+    "justifyContent": {},
+    "alignItems": {},
+    "alignContent": {},
+    "order": {},
+    "flex": {},
+    "flexGrow": {},
+    "flexShrink": {},
+    "alignSelf": {},
+    "justifyItems": {},
+    "justifySelf": {},
+    "gap": {
+      "style": "[fn]"
+    },
+    "rowGap": {
+      "style": "[fn]"
+    },
+    "columnGap": {
+      "style": "[fn]"
+    },
+    "gridColumn": {},
+    "gridRow": {},
+    "gridAutoFlow": {},
+    "gridAutoColumns": {},
+    "gridAutoRows": {},
+    "gridTemplateColumns": {},
+    "gridTemplateRows": {},
+    "gridTemplateAreas": {},
+    "gridArea": {},
+    "position": {},
+    "zIndex": {
+      "themeKey": "zIndex"
+    },
+    "top": {},
+    "right": {},
+    "bottom": {},
+    "left": {},
+    "boxShadow": {
+      "themeKey": "shadows"
+    },
+    "width": {
+      "transform": "[fn]"
+    },
+    "maxWidth": {
+      "style": "[fn]"
+    },
+    "minWidth": {
+      "transform": "[fn]"
+    },
+    "height": {
+      "transform": "[fn]"
+    },
+    "maxHeight": {
+      "transform": "[fn]"
+    },
+    "minHeight": {
+      "transform": "[fn]"
+    },
+    "boxSizing": {},
+    "font": {
+      "themeKey": "font"
+    },
+    "fontFamily": {
+      "themeKey": "typography"
+    },
+    "fontSize": {
+      "themeKey": "typography"
+    },
+    "fontStyle": {
+      "themeKey": "typography"
+    },
+    "fontWeight": {
+      "themeKey": "typography"
+    },
+    "letterSpacing": {},
+    "textTransform": {},
+    "lineHeight": {},
+    "textAlign": {},
+    "typography": {
+      "cssProperty": false,
+      "themeKey": "typography"
+    }
+  },
+  "unstable_sx": "[fn]",
+  "mixins": {
+    "toolbar": {
+      "minHeight": 56,
+      "@media (min-width:0px)": {
+        "@media (orientation: landscape)": {
+          "minHeight": 48
+        }
+      },
+      "@media (min-width:560px)": {
+        "minHeight": 64
+      }
+    }
+  },
+  "zIndex": {
+    "mobileStepper": 1000,
+    "fab": 1050,
+    "speedDial": 1050,
+    "appBar": 1100,
+    "drawer": 1200,
+    "modal": 1300,
+    "snackbar": 1400,
+    "tooltip": 1500
+  },
+  "toRuntimeSource": "[fn]",
+  "alpha": "[fn]",
+  "lighten": "[fn]",
+  "darken": "[fn]"
+}

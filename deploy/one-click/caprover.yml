@@ -1,0 +1,143 @@
+captainVersion: 4
+
+services:
+  $$cap_appname-db:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: lms
+      POSTGRES_DB: lms
+      POSTGRES_PASSWORD: $$cap_db_password
+    volumes:
+      - $$cap_appname-db:/var/lib/postgresql/data
+    caproverExtra:
+      notExposeAsWebApp: true
+
+  $$cap_appname-cache:
+    image: valkey/valkey:9
+    restart: always
+    caproverExtra:
+      notExposeAsWebApp: true
+
+  $$cap_appname-files:
+    image: ghcr.io/profjim-inc/open-lms-files:main
+    restart: always
+    environment:
+      S3_ACCESS_KEY_ID: lms
+      S3_SECRET_ACCESS_KEY: $$cap_files_secret
+    volumes:
+      - $$cap_appname-files:/data
+    caproverExtra:
+      notExposeAsWebApp: true
+
+  $$cap_appname-api:
+    image: ghcr.io/profjim-inc/open-lms-api:main
+    restart: always
+    environment:
+      MIGRATE_ON_START: 'true'
+      DB_EXTRA_SCHEMAS: keycloak
+      DATABASE_URL: postgres://lms:$$cap_db_password@srv-captain--$$cap_appname-db:5432/lms
+      REDIS_URL: redis://srv-captain--$$cap_appname-cache:6379
+      S3_ENDPOINT: http://srv-captain--$$cap_appname-files:8333
+      S3_BUCKET: lms
+      S3_ACCESS_KEY_ID: lms
+      S3_SECRET_ACCESS_KEY: $$cap_files_secret
+      KEYCLOAK_PUBLIC_URL: https://$$cap_appname-auth.$$cap_root_domain
+      OIDC_JWKS_URL: http://srv-captain--$$cap_appname-auth:8080/realms/lms/protocol/openid-connect/certs
+      OIDC_AUDIENCE: lms-web
+      LMS_WEB_URL: https://$$cap_appname-web.$$cap_root_domain
+      BOOTSTRAP_ADMIN_EMAIL: $$cap_bootstrap_admin_email
+      SIGN_IN_ACCOUNTS_URL: http://srv-captain--$$cap_appname-auth:8080
+      SIGN_IN_ACCOUNTS_CLIENT_ID: lms-accounts
+      SIGN_IN_ACCOUNTS_CLIENT_SECRET: $$cap_invites_secret
+      # Admins need a one-time code. Set to false on api and auth to turn that off.
+      REQUIRE_ADMIN_MFA: 'true'
+      # Optional after install. Set these on api for invites and on auth for password resets.
+      SMTP_HOST: ''
+      SMTP_PORT: ''
+      SMTP_USER: ''
+      SMTP_PASSWORD: ''
+      SMTP_SECURE: ''
+      MAIL_FROM: ''
+      # Encrypts the AI provider keys an admin saves. Keep a copy apart from the database backup.
+      CONNECTOR_SECRETS_KEY: $$cap_install_key
+      # Set to connected to let the LMS call an AI provider.
+      CONTEXT_INSTALL_MODE: ''
+    caproverExtra:
+      notExposeAsWebApp: true
+
+  $$cap_appname-auth:
+    image: ghcr.io/profjim-inc/open-lms-keycloak:main
+    restart: always
+    environment:
+      DATABASE_URL: postgres://lms:$$cap_db_password@srv-captain--$$cap_appname-db:5432/lms
+      KC_DB_SCHEMA: keycloak
+      # The API creates the schema before it starts listening.
+      KC_WAIT_FOR: srv-captain--$$cap_appname-api:4000
+      KC_HOSTNAME: https://$$cap_appname-auth.$$cap_root_domain
+      LMS_WEB_URL: https://$$cap_appname-web.$$cap_root_domain
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: $$cap_keycloak_password
+      BOOTSTRAP_ADMIN_EMAIL: $$cap_bootstrap_admin_email
+      FIRST_ADMIN_PASSWORD: $$cap_first_admin_password
+      SIGN_IN_ACCOUNTS_CLIENT_ID: lms-accounts
+      SIGN_IN_ACCOUNTS_CLIENT_SECRET: $$cap_invites_secret
+      REQUIRE_ADMIN_MFA: 'true'
+      SMTP_HOST: ''
+      SMTP_PORT: ''
+      SMTP_USER: ''
+      SMTP_PASSWORD: ''
+      SMTP_SECURE: ''
+      MAIL_FROM: ''
+    caproverExtra:
+      containerHttpPort: '8080'
+
+  $$cap_appname-web:
+    image: ghcr.io/profjim-inc/open-lms-web:main
+    restart: always
+    environment:
+      HOSTNAME: 0.0.0.0
+      API_BASE_URL: http://srv-captain--$$cap_appname-api:4000
+      KEYCLOAK_PUBLIC_URL: https://$$cap_appname-auth.$$cap_root_domain
+      OIDC_INTERNAL_ISSUER: http://srv-captain--$$cap_appname-auth:8080/realms/lms
+      LMS_WEB_URL: https://$$cap_appname-web.$$cap_root_domain
+    caproverExtra:
+      containerHttpPort: '3000'
+
+caproverOneClickApp:
+  displayName: Open LMS
+  description: Open LMS trial with PostgreSQL, Valkey, SeaweedFS and Keycloak.
+  variables:
+    - id: $$cap_bootstrap_admin_email
+      label: BOOTSTRAP_ADMIN_EMAIL
+      description: An address you control for the first LMS admin.
+      validRegex: '/^[^\s@]+@[^\s@]+\.[^\s@]+$/'
+    - id: $$cap_db_password
+      label: PostgreSQL password
+      defaultValue: $$cap_gen_random_hex(32)
+    - id: $$cap_files_secret
+      label: File store secret
+      defaultValue: $$cap_gen_random_hex(32)
+    - id: $$cap_keycloak_password
+      label: Keycloak administrator password
+      defaultValue: $$cap_gen_random_hex(32)
+    - id: $$cap_first_admin_password
+      label: First LMS admin password
+      defaultValue: $$cap_gen_random_hex(32)
+    - id: $$cap_invites_secret
+      label: Invite client secret
+      defaultValue: $$cap_gen_random_hex(32)
+    # 32 bytes in base64: 43 characters and "=". Hex digits are valid base64 characters.
+    - id: $$cap_install_key
+      label: Key that encrypts saved AI provider keys
+      defaultValue: $$cap_gen_random_hex(43)=
+  instructions:
+    start: |-
+      For trials only. This setup has not been tested live on CapRover.
+      Use a server that can pull the Open LMS images from ghcr.io.
+      Enter the first admin's email and leave the generated values alone.
+    end: |-
+      Enable HTTPS on both $$cap_appname-web and $$cap_appname-auth. Sign-in works only after both have HTTPS.
+      Wait for "First admin account applied." in the auth log. Read FIRST_ADMIN_PASSWORD in the auth app's environment.
+      Open https://$$cap_appname-web.$$cap_root_domain/admin with that email and password. Set up an authenticator and choose a new password.
+      Once you see IT admin, remove FIRST_ADMIN_PASSWORD and BOOTSTRAP_ADMIN_EMAIL from auth and BOOTSTRAP_ADMIN_EMAIL from api.

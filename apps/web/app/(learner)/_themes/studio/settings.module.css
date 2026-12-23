@@ -1,0 +1,133 @@
+.settings {
+  gap: 16px;
+  width: min(100%, 800px);
+  background: var(--panel);
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: var(--corner);
+}
+
+@media (width < 700px) {
+  .settings {
+    backdrop-filter: blur(50px);
+  }
+}
+
+/* Takes no room while empty, but stays there, so a screen reader hears the first message. */
+.note:empty {
+  position: absolute;
+}
+
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-weight: 500;
+  color: var(--night);
+  background: #fff;
+  border-radius: var(--corner-small);
+}
+
+.logo img {
+  width: 20px;
+  height: 20px;
+}
+
+/* The name with its arrow: a press shows or hides what is known about the account. */
+.more {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0;
+  margin: -4px 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.more b {
+  min-width: 0;
+}
+
+.more svg {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.more[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Both actions take the same room, so they line up down the list. */
+@media (width < 700px) {
+  .action {
+    min-width: 86px;
+    padding: 0 8px;
+  }
+}
+
+.action[aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.quiet {
+  background: rgb(0 0 0 / 28%);
+  border-color: transparent;
+}
+
+.quiet:hover {
+  background: rgb(0 0 0 / 40%);
+}
+
+@media (width >= 700px) {
+  .logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .quiet,
+  .quiet:hover {
+    min-width: 0;
+    padding: 0 4px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    background: none;
+  }
+}
+
+/* Two beside each other. One that is open does not stretch the one beside it. */
+@media (width >= 900px) {
+  ul.pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (width >= 1100px) {
+  .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}

@@ -1,0 +1,18 @@
+{{- range $component := list "api" "web" }}
+{{- $app := index $.Values $component }}
+{{- $ctx := dict "root" $ "component" $component }}
+{{- if $app.pdb.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "open-lms.fullname" $ }}-{{ $component }}
+  labels:
+    {{- include "open-lms.labels" $ctx | nindent 4 }}
+spec:
+  maxUnavailable: {{ $app.pdb.maxUnavailable }}
+  selector:
+    matchLabels:
+      {{- include "open-lms.selectorLabels" $ctx | nindent 6 }}
+{{- end }}
+{{- end }}

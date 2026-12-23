@@ -1,0 +1,31 @@
+{
+  "name": "@open-lms/standards",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SCORM 1.2/2004, xAPI, cmi5, LTI 1.3 and AICC support",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node bundle-player.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src bundle-player.mjs",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@open-lms/config": "workspace:*",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  }
+}

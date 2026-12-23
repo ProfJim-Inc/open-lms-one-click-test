@@ -1,0 +1,3 @@
+CREATE INDEX "audit_events_org_actor" ON "audit_events" USING btree ("organisation_id","actor_id","created_at" DESC NULLS FIRST,"id" DESC NULLS FIRST);--> statement-breakpoint
+CREATE INDEX "audit_events_org_actor_type" ON "audit_events" USING btree ("organisation_id","actor_type","created_at" DESC NULLS FIRST,"id" DESC NULLS FIRST);--> statement-breakpoint
+CREATE INDEX "audit_events_org_action" ON "audit_events" USING btree ("organisation_id","action","created_at" DESC NULLS FIRST,"id" DESC NULLS FIRST);

@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+  - e2e
+onlyBuiltDependencies:
+  - esbuild
+# The connector catalog's install script downloads a tunnel program, which the LMS never uses.
+ignoredBuiltDependencies:
+  - corsair
+ignoredOptionalDependencies:
+  - '@corsair-dev/frpc-*'

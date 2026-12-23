@@ -1,0 +1,53 @@
+{
+  "provider": {
+    "alias": "<ALIAS>",
+    "providerId": "saml",
+    "enabled": true,
+    "trustEmail": false,
+    "postBrokerLoginFlowAlias": "LMS after SSO",
+    "config": {
+      "entityId": "<SP_ENTITY_ID>",
+      "idpEntityId": "<IDP_ENTITY_ID>",
+      "singleSignOnServiceUrl": "<IDP_SSO_URL>",
+      "signingCertificate": "<IDP_SIGNING_CERTIFICATE>",
+      "validateSignature": "true",
+      "wantAssertionsSigned": "true",
+      "allowedClockSkew": "5",
+      "nameIDPolicyFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent",
+      "principalType": "SUBJECT",
+      "postBindingAuthnRequest": "false",
+      "postBindingResponse": "true",
+      "syncMode": "IMPORT"
+    }
+  },
+  "mappers": [
+    {
+      "name": "Email",
+      "identityProviderMapper": "saml-user-attribute-idp-mapper",
+      "config": { "attribute.name": "email", "user.attribute": "email", "syncMode": "INHERIT" }
+    },
+    {
+      "name": "First name",
+      "identityProviderMapper": "saml-user-attribute-idp-mapper",
+      "config": {
+        "attribute.name": "firstName",
+        "user.attribute": "firstName",
+        "syncMode": "INHERIT"
+      }
+    },
+    {
+      "name": "Last name",
+      "identityProviderMapper": "saml-user-attribute-idp-mapper",
+      "config": {
+        "attribute.name": "lastName",
+        "user.attribute": "lastName",
+        "syncMode": "INHERIT"
+      }
+    },
+    {
+      "name": "Groups",
+      "identityProviderMapper": "saml-user-attribute-idp-mapper",
+      "config": { "attribute.name": "groups", "syncMode": "FORCE" }
+    }
+  ]
+}

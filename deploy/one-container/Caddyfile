@@ -1,0 +1,58 @@
+{
+	admin off
+	auto_https off
+	# A failed request can have a sign-in code in its URL.
+	log {
+		exclude http.log.error
+	}
+}
+
+(proxy) {
+	reverse_proxy {args[:]} {
+		# The platform already ended TLS. Only the configured origin is trusted.
+		header_up Host {$PUBLIC_HOST}
+		header_up X-Forwarded-Host {$PUBLIC_HOST}
+		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-Port 443
+		header_up -X-Forwarded-Prefix
+		header_up -Forwarded
+	}
+}
+
+:{$PORT} {
+	@api path /scim/v2 /scim/v2/* /mcp /mcp/register /.well-known/oauth-protected-resource/mcp /.well-known/jwks.json /lti/*
+	# Where an assistant looks for its client ID: the issuer's path comes last.
+	@assistants path /.well-known/oauth-authorization-server/auth/realms/lms
+	@webAuth path /auth/sign-in /auth/sign-out /auth/callback /auth/problem
+	@public path /auth/realms/lms /auth/realms/lms/* /auth/resources/* /auth/.well-known/* /auth/robots.txt
+	@unclear path *;*
+	@masterMetadata path_regexp (?i)^/auth/\.well-known/.*/master(/|$)
+	@auth path /auth /auth/*
+	route {
+		respond /health 200
+		# For a host that waits until people can sign in: the web app starts last. A check that
+		# asked for / would hang up halfway through the page and log a warning each time.
+		handle /up {
+			reverse_proxy 127.0.0.1:{$WEB_PORT} {
+				rewrite /
+				method HEAD
+				header_up Host {$PUBLIC_HOST}
+				header_up X-Forwarded-Host {$PUBLIC_HOST}
+				header_up X-Forwarded-Proto https
+				@ok status 2xx
+				handle_response @ok {
+					respond ok 200
+				}
+			}
+		}
+		import proxy @api 127.0.0.1:{$API_PORT}
+		import proxy @assistants 127.0.0.1:{$API_PORT}
+		# These four routes belong to the web app, including the redirect back from Keycloak.
+		import proxy @webAuth 127.0.0.1:{$WEB_PORT}
+		respond @unclear 404
+		respond @masterMetadata 404
+		import proxy @public 127.0.0.1:{$AUTH_PORT}
+		respond @auth 404
+		import proxy 127.0.0.1:{$WEB_PORT}
+	}
+}

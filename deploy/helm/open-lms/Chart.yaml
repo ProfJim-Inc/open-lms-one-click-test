@@ -1,0 +1,7 @@
+apiVersion: v2
+name: open-lms
+description: Open LMS Express API and Next.js web app with external data services
+type: application
+version: 0.1.0
+appVersion: '0.0.0'
+kubeVersion: '>=1.27.0-0'

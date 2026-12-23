@@ -1,0 +1,432 @@
+{
+  "realm": "lms",
+  "displayName": "Open LMS",
+  "loginTheme": "open-lms",
+  "emailTheme": "open-lms",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "bruteForceProtected": true,
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "ssoSessionIdleTimeoutRememberMe": 1800,
+  "ssoSessionMaxLifespanRememberMe": 36000,
+  "accessTokenLifespan": 300,
+  "offlineSessionIdleTimeout": 1800,
+  "offlineSessionMaxLifespanEnabled": true,
+  "offlineSessionMaxLifespan": 36000,
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyLookAheadWindow": 1,
+  "otpPolicyPeriod": 30,
+  "browserFlow": "LMS browser",
+  "resetCredentialsFlow": "LMS reset password",
+  "authenticationFlows": [
+    {
+      "alias": "LMS browser",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "authenticationExecutions": [
+        {
+          "flowAlias": "LMS identify",
+          "authenticatorFlow": true,
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "flowAlias": "LMS admin OTP",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "LMS identify",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        { "authenticator": "auth-cookie", "requirement": "ALTERNATIVE", "priority": 10 },
+        {
+          "authenticator": "identity-provider-redirector",
+          "requirement": "ALTERNATIVE",
+          "priority": 20
+        },
+        {
+          "flowAlias": "LMS forms",
+          "authenticatorFlow": true,
+          "requirement": "ALTERNATIVE",
+          "priority": 30
+        }
+      ]
+    },
+    {
+      "alias": "LMS forms",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-username-password-form",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "flowAlias": "LMS voluntary OTP",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "LMS voluntary OTP",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "Not an LMS admin",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "conditional-user-configured",
+          "requirement": "REQUIRED",
+          "priority": 20
+        },
+        { "authenticator": "auth-otp-form", "requirement": "REQUIRED", "priority": 30 }
+      ]
+    },
+    {
+      "alias": "LMS admin OTP",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "LMS admin",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "authenticatorConfig": "LMS OTP evidence",
+          "requirement": "REQUIRED",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "LMS after SSO",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "allow-access-authenticator",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "flowAlias": "LMS SSO admin OTP",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 20
+        },
+        {
+          "flowAlias": "LMS SSO voluntary OTP",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 30
+        }
+      ]
+    },
+    {
+      "alias": "LMS SSO admin OTP",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "SSO admin",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "authenticatorConfig": "SSO admin OTP evidence",
+          "requirement": "REQUIRED",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "LMS SSO voluntary OTP",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "SSO non-admin",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "conditional-user-configured",
+          "requirement": "REQUIRED",
+          "priority": 20
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "requirement": "REQUIRED",
+          "priority": 30
+        }
+      ]
+    },
+    {
+      "alias": "LMS reset password",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "reset-credentials-choose-user",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "reset-credential-email",
+          "authenticatorConfig": "LMS reset mail",
+          "requirement": "REQUIRED",
+          "priority": 20
+        },
+        {
+          "flowAlias": "LMS reset directory sign-in",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 30
+        },
+        {
+          "flowAlias": "LMS reset has a password",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 40
+        },
+        {
+          "flowAlias": "LMS reset has no password",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 50
+        },
+        {
+          "flowAlias": "LMS reset code",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 60
+        },
+        {
+          "flowAlias": "LMS reset admin without a code",
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 70
+        },
+        { "authenticator": "reset-password", "requirement": "REQUIRED", "priority": 80 }
+      ]
+    },
+    {
+      "alias": "LMS reset directory sign-in",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-attribute",
+          "authenticatorConfig": "LMS reset from a directory",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "deny-access-authenticator",
+          "authenticatorConfig": "LMS reset refuse directory",
+          "requirement": "REQUIRED",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "LMS reset has a password",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        { "authenticator": "auth-password-form", "requirement": "ALTERNATIVE", "priority": 20 },
+        {
+          "flowAlias": "LMS reset password found",
+          "authenticatorFlow": true,
+          "requirement": "REQUIRED",
+          "priority": 30
+        }
+      ]
+    },
+    {
+      "alias": "LMS reset password found",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        { "authenticator": "allow-access-authenticator", "requirement": "REQUIRED", "priority": 10 }
+      ]
+    },
+    {
+      "alias": "LMS reset has no password",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-sub-flow-executed",
+          "authenticatorConfig": "LMS reset password not found",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "deny-access-authenticator",
+          "authenticatorConfig": "LMS reset refuse no password",
+          "requirement": "REQUIRED",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "LMS reset code",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        { "authenticator": "auth-otp-form", "requirement": "REQUIRED", "priority": 20 }
+      ]
+    },
+    {
+      "alias": "LMS reset admin without a code",
+      "providerId": "basic-flow",
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "LMS reset admin",
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "conditional-sub-flow-executed",
+          "authenticatorConfig": "LMS reset code not entered",
+          "requirement": "REQUIRED",
+          "priority": 20
+        },
+        {
+          "authenticator": "deny-access-authenticator",
+          "authenticatorConfig": "LMS reset refuse admin",
+          "requirement": "REQUIRED",
+          "priority": 30
+        }
+      ]
+    }
+  ],
+  "authenticatorConfig": [
+    { "alias": "LMS admin", "config": { "condUserRole": "lms-admin", "negate": "false" } },
+    { "alias": "Not an LMS admin", "config": { "condUserRole": "lms-admin", "negate": "true" } },
+    {
+      "alias": "LMS OTP evidence",
+      "config": { "default.reference.value": "otp", "default.reference.maxAge": "36000" }
+    },
+    { "alias": "SSO admin", "config": { "condUserRole": "lms-admin", "negate": "false" } },
+    { "alias": "SSO non-admin", "config": { "condUserRole": "lms-admin", "negate": "true" } },
+    {
+      "alias": "SSO admin OTP evidence",
+      "config": { "default.reference.value": "otp", "default.reference.maxAge": "36000" }
+    },
+    { "alias": "LMS reset mail", "config": { "force-login": "true" } },
+    {
+      "alias": "LMS reset from a directory",
+      "config": {
+        "attribute_name": "LDAP_ID",
+        "attribute_expected_value": ".+",
+        "regex": "true",
+        "not": "false"
+      }
+    },
+    {
+      "alias": "LMS reset refuse directory",
+      "config": { "denyErrorMessage": "resetOtherSignInMessage" }
+    },
+    {
+      "alias": "LMS reset password not found",
+      "config": { "flow_to_check": "LMS reset has a password", "check_result": "not-executed" }
+    },
+    {
+      "alias": "LMS reset refuse no password",
+      "config": { "denyErrorMessage": "resetOtherSignInMessage" }
+    },
+    { "alias": "LMS reset admin", "config": { "condUserRole": "lms-admin", "negate": "false" } },
+    {
+      "alias": "LMS reset code not entered",
+      "config": { "flow_to_check": "LMS reset code", "check_result": "not-executed" }
+    },
+    {
+      "alias": "LMS reset refuse admin",
+      "config": { "denyErrorMessage": "resetAdminWithoutCodeMessage" }
+    }
+  ],
+  "roles": {
+    "realm": [{ "name": "lms-admin", "description": "Runs the LMS: people, content and settings" }]
+  },
+  "clients": [
+    {
+      "clientId": "lms-web",
+      "name": "open-lms web app",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": ["basic", "profile", "email", "roles", "web-origins", "acr"],
+      "optionalClientScopes": ["address", "phone", "organization", "microprofile-jwt"],
+      "baseUrl": "${LMS_WEB_URL:}",
+      "redirectUris": ["${LMS_WEB_URL:http://localhost:3000}/*"],
+      "webOrigins": ["${LMS_WEB_URL:http://localhost:3000}"],
+      "protocolMappers": [
+        {
+          "name": "Authentication methods",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-amr-mapper",
+          "config": { "access.token.claim": "true" }
+        },
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "groups",
+            "full.path": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "introspection.token.claim": "false"
+          }
+        },
+        {
+          "name": "saml_idp",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "config": {
+            "user.session.note": "identity_provider",
+            "claim.name": "saml_idp",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "introspection.token.claim": "false"
+          }
+        }
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${LMS_WEB_URL:http://localhost:3000}/*"
+      }
+    }
+  ]
+}

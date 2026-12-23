@@ -1,0 +1,77 @@
+/* In the middle of whatever holds it: the page, or the space beside the coach. */
+.card {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: min(100%, 480px);
+  padding: 32px 24px;
+  margin: auto;
+  text-align: center;
+  background: var(--panel);
+  backdrop-filter: blur(50px);
+  border-radius: 16px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  background: var(--row);
+  border-radius: 50%;
+}
+
+.icon svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card h1,
+.card h2 {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.card button {
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+@media (width >= 700px) {
+  .card {
+    padding: 40px 32px;
+  }
+
+  .card h1,
+  .card h2 {
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 32px;
+  }
+
+  .card p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+/* A phone on its side has little height to give. */
+@media (width >= 700px) and (height < 500px) {
+  .card {
+    padding: 20px 24px;
+  }
+}

@@ -1,0 +1,46 @@
+# Exercise optional resources using pre-provisioned Secrets.
+existingSecret: lms-runtime
+migrations:
+  existingSecret: lms-migrator
+
+config:
+  SCORM_CONTENT_ORIGIN: https://*.content.example.net
+  LMS_WEB_URL: https://lms.example.org
+  SMTP_HOST: smtp.example.org
+  SMTP_PORT: '587'
+  SMTP_USER: lms-mailer
+  MAIL_FROM: Example School <no-reply@example.org>
+
+api:
+  autoscaling: { enabled: true, minReplicas: 2, maxReplicas: 8 }
+  pdb: { enabled: true }
+web:
+  autoscaling: { enabled: true, minReplicas: 2, maxReplicas: 5 }
+  pdb: { enabled: true }
+
+ingress:
+  enabled: true
+  className: traefik
+  web:
+    hosts:
+      - host: lms.example.org
+        paths: [/]
+        tlsSecretName: lms-tls
+  api:
+    hosts:
+      - host: api.example.org
+        paths: [/]
+        tlsSecretName: api-tls
+      - host: '*.content.example.net'
+        paths: [/]
+        tlsSecretName: content-tls
+
+networkPolicy:
+  enabled: true
+  ingressFrom:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: traefik

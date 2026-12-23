@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+  <course id="https://courses.example.org/cmi5/water-cycle">
+    <title>
+      <langstring lang="en-GB">The water cycle</langstring>
+    </title>
+    <description>
+      <langstring lang="en-GB">
+        How water moves between the sea, the sky and the land.
+      </langstring>
+    </description>
+  </course>
+  <au id="https://courses.example.org/cmi5/water-cycle/aus/intro" moveOn="Completed">
+    <title>
+      <langstring lang="en-GB">Introduction</langstring>
+    </title>
+    <description>
+      <langstring lang="en-GB">Evaporation, condensation and rain.</langstring>
+    </description>
+    <url>content/intro/index.html</url>
+  </au>
+</courseStructure>

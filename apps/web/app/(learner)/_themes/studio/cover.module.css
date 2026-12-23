@@ -1,0 +1,53 @@
+/* The product's teal, gold, ink and paper. */
+.cover {
+  display: block;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--from), var(--to));
+}
+
+.cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover circle {
+  fill: var(--sun);
+}
+
+.cover path {
+  fill: var(--hill);
+  fill-opacity: 0.55;
+}
+
+.cover path:last-child {
+  fill-opacity: 1;
+}
+
+.cover[data-look='0'] {
+  --from: #1e7c8a;
+  --to: #a9cbce;
+  --sun: #fbf8f1;
+  --hill: #0b3e45;
+}
+
+.cover[data-look='1'] {
+  --from: #e3c98e;
+  --to: #f9efd8;
+  --sun: #a9803e;
+  --hill: #10515a;
+}
+
+.cover[data-look='2'] {
+  --from: #0a363c;
+  --to: #1e7c8a;
+  --sun: #e3c98e;
+  --hill: #1a1d1c;
+}
+
+.cover[data-look='3'] {
+  --from: #f2ebdd;
+  --to: #e3c98e;
+  --sun: #1e7c8a;
+  --hill: #7e5f2c;
+}

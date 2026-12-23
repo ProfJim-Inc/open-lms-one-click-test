@@ -1,0 +1,48 @@
+{{- $name := include "open-lms.fullname" . -}}
+Open LMS release {{ .Release.Name }} in namespace {{ .Release.Namespace }}
+
+Check the rollout
+  kubectl -n {{ .Release.Namespace }} rollout status deployment/{{ $name }}-api
+  kubectl -n {{ .Release.Namespace }} rollout status deployment/{{ $name }}-web
+
+{{ if and .Values.ingress.enabled .Values.ingress.web.hosts -}}
+Open the learner page
+{{- range .Values.ingress.web.hosts }}
+  {{ if .tlsSecretName }}https{{ else }}http{{ end }}://{{ .host }}{{ first .paths }}
+{{- end }}
+{{- else -}}
+Open http://127.0.0.1:3000/ while this command runs
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ $name }}-web 3000:{{ .Values.web.service.port }}
+{{- end }}
+
+Check API readiness at http://127.0.0.1:4000{{ .Values.api.probes.readiness.path }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ $name }}-api 4000:{{ .Values.api.service.port }}
+
+Apply session lengths to the external Keycloak lms realm
+  Helm does not change Keycloak. From the repository root, put kcadm.sh on PATH
+  and export KEYCLOAK_URL and KEYCLOAK_ADMIN_USER. Use an administrator in the
+  master realm who can manage the lms realm. Enter the password when prompted.
+
+{{- $session := .Values.keycloakSession }}
+{{- range $prefix := list "LMS_SSO" "LMS_REMEMBER_ME" "LMS_OFFLINE" }}
+  {{- $idle := printf "%s_IDLE_SECONDS" $prefix }}
+  {{- $max := printf "%s_MAX_SECONDS" $prefix }}
+  {{- if gt (int (index $session $idle)) (int (index $session $max)) }}
+    {{- fail (printf "keycloakSession.%s must be less than or equal to %s" $idle $max) }}
+  {{- end }}
+  {{- if and (ne $prefix "LMS_OFFLINE") (gt (int $session.LMS_ACCESS_TOKEN_SECONDS) (int (index $session $idle))) }}
+    {{- fail (printf "keycloakSession.LMS_ACCESS_TOKEN_SECONDS must be less than or equal to %s" $idle) }}
+  {{- end }}
+{{- end }}
+{{ range $name, $seconds := $session }}
+  {{ $name }}={{ int $seconds }} \
+{{- end }}
+  bash deploy/keycloak/apply-session-length.sh
+{{- if .Values.devSecret.create }}
+
+Development mode stores credentials in Helm release history. Use an existing Secret in production.
+{{- end }}
+{{- if not .Values.migrations.enabled }}
+
+The migration Job is disabled. Apply database migrations separately before starting the API.
+{{- end }}

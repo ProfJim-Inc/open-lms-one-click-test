@@ -1,0 +1,19 @@
+# For scripts/__tests__/https-test.sh only: a private certificate authority (Pebble, Let's
+# Encrypt's own test server) that reaches the proxy by its public names.
+services:
+  proxy:
+    # The test's names point here. Some GitHub runners use port 443 on another local address.
+    ports: !override ['127.0.0.1:80:80', '127.0.0.1:443:443', '127.0.0.1:443:443/udp']
+    volumes:
+      - ${HTTPS_TEST_DIR:?}/pebble-ca.pem:/pebble-ca.pem:ro
+    networks:
+      default:
+        aliases: [learn.example.test, auth.example.test, content.example.net]
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:2.10.3
+    command: ['-config', '/pebble-config.json']
+    environment:
+      PEBBLE_VA_NOSLEEP: '1'
+    volumes:
+      - ${HTTPS_TEST_DIR:?}/pebble-config.json:/pebble-config.json:ro
+    ports: ['127.0.0.1:15000:15000']

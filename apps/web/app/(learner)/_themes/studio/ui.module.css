@@ -1,0 +1,246 @@
+/* Pieces that every Studio screen shares. Phone first. `:where` lets a screen change any of them. */
+:where(.pane) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+:where(.title) {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 30px;
+  letter-spacing: -0.03em;
+}
+
+:where(.lead) {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  text-wrap: balance;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+:where(.button) {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  border: 1px solid var(--edge);
+  border-radius: var(--corner-small);
+}
+
+/* Slim to look at, but 44px tall to press. */
+.button::after,
+.pill::after {
+  position: absolute;
+  inset: -6px 0;
+  content: '';
+}
+
+.button:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.button[data-solid] {
+  font-weight: 500;
+  color: var(--on-solid, var(--night));
+  background: var(--solid, #fff);
+  border-color: var(--solid, #fff);
+}
+
+/* As the button in every list of the skill screen: white and round. */
+.start {
+  min-width: 68px;
+  border-radius: 40px;
+}
+
+.start[data-solid] {
+  font-weight: 600;
+}
+
+.button[data-solid]:hover {
+  background: color-mix(in srgb, var(--solid, #fff) 88%, transparent);
+}
+
+.pills {
+  display: flex;
+  gap: 8px;
+}
+
+.pill {
+  position: relative;
+  flex: none;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  background: var(--pill, none);
+  border: 1px solid var(--edge);
+  border-radius: 40px;
+}
+
+.pill:hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.pill[aria-pressed='true'] {
+  color: var(--on-solid, #0a0a0a);
+  background: var(--solid, #fff);
+  border-color: var(--solid, #fff);
+}
+
+.rows {
+  display: grid;
+  /* Not wider than the screen, however long a word in a name is. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px;
+  background: var(--row);
+  backdrop-filter: blur(50px);
+  border-radius: var(--corner);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.text b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.text > span {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+/* The place of an item in its list. */
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  font-weight: 400;
+  background: rgb(0 0 0 / 50%);
+  border-radius: 50%;
+}
+
+.empty {
+  padding: 16px 14px;
+  color: var(--ink-soft);
+  background: var(--row);
+  backdrop-filter: blur(50px);
+  border-radius: var(--corner);
+}
+
+@media (width >= 700px) {
+  .button::after,
+  .pill::after {
+    inset: -5px 0;
+  }
+
+  .start {
+    min-width: 76px;
+  }
+
+  .number {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  :where(.pane) {
+    gap: 28px;
+    width: min(100%, 1125px);
+    padding: var(--pad);
+    background: var(--sheet);
+    backdrop-filter: blur(85.6px);
+    border-radius: 16px;
+  }
+
+  :where(.title) {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.01em;
+  }
+
+  :where(.lead) {
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 26px;
+    color: var(--ink);
+  }
+
+  :where(.button) {
+    min-width: 96px;
+    min-height: 34px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .pills {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pill {
+    text-shadow: 0 0 6px rgb(0 0 0 / 45%);
+    min-height: 38px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .pill[aria-pressed='true'] {
+    text-shadow: none;
+  }
+
+  .rows {
+    gap: 12px;
+  }
+
+  .row {
+    gap: 16px;
+    min-height: 66px;
+    padding: 10px 16px;
+    border-radius: var(--corner-small);
+  }
+
+  .text b {
+    font-weight: 400;
+    line-height: 24px;
+    font-size: 16px;
+  }
+
+  .text > span {
+    margin-top: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .empty {
+    padding: 24px;
+  }
+}

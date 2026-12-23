@@ -1,0 +1,2 @@
+ALTER TABLE "connector_records" DROP CONSTRAINT "connector_records_kind_known";--> statement-breakpoint
+ALTER TABLE "connector_records" ADD CONSTRAINT "connector_records_kind_known" CHECK ("connector_records"."kind" in ('account', 'deal', 'doc', 'ticket', 'meeting'));

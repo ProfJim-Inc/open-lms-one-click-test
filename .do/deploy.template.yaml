@@ -1,0 +1,41 @@
+# Trial only. See "One container" in docs/deploy.md.
+spec:
+  name: open-lms
+  services:
+    - name: web
+      git:
+        repo_clone_url: https://github.com/ProfJim-Inc/open-lms-one-click-test.git
+        branch: digitalocean
+      dockerfile_path: deploy/one-container/Dockerfile
+      instance_size_slug: apps-s-1vcpu-2gb
+      instance_count: 1
+      http_port: 8080
+      # The web app starts last, so DigitalOcean says "live" only once people can sign in. A first
+      # start takes a few minutes; this allows about eight.
+      health_check:
+        http_path: /up
+        initial_delay_seconds: 30
+        period_seconds: 10
+        timeout_seconds: 5
+        failure_threshold: 50
+      envs:
+        - key: PUBLIC_URL
+          scope: RUN_TIME
+          value: ${APP_URL}
+        - key: DATABASE_URL
+          scope: RUN_TIME
+          value: ${db.DATABASE_URL}
+        - key: PGSSLMODE
+          scope: RUN_TIME
+          value: require
+        # This database refuses to make another schema.
+        - key: DB_ONE_SCHEMA
+          scope: RUN_TIME
+          value: 'true'
+        - key: BOOTSTRAP_ADMIN_EMAIL
+          scope: RUN_TIME
+  databases:
+    - name: db
+      engine: PG
+      version: '17'
+      production: false

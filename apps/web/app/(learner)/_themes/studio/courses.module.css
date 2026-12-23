@@ -1,0 +1,323 @@
+.active {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px 10px;
+  align-items: center;
+  padding: 12px;
+  background: var(--panel);
+  backdrop-filter: blur(50px);
+  border-radius: var(--corner);
+}
+
+.active [data-cover] {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--corner-small);
+}
+
+.active p {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+.active h2 {
+  margin-top: 1px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.progress,
+.go {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+.meter {
+  height: 4px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 22%);
+  border-radius: 4px;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.go {
+  min-height: 48px;
+  font-size: 16px;
+  border-radius: 14px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.head h2 {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.open {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+.open [data-cover] {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--corner-small);
+}
+
+/* Facts in one line, with a dot between them wherever it wraps. */
+.status > :not(:last-child)::after {
+  content: '\00a0·\00a0';
+}
+
+.status > * {
+  display: inline-block;
+}
+
+.status > strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* In place of the button, on the course that is active already. */
+.now {
+  flex: none;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* What could not load, over what did. */
+.note {
+  margin-bottom: 18px;
+}
+
+/* A learning path: its name and due date over its courses. */
+.path h3 {
+  overflow-wrap: anywhere;
+}
+
+.path + .path {
+  margin-top: 20px;
+}
+
+.path h3,
+.others {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.path + .others {
+  margin: 20px 0 8px;
+}
+
+.pathHead {
+  margin-bottom: 8px;
+}
+
+.pathHead p {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+.listed {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.listed:focus,
+.row:focus {
+  outline: none;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+@media (width < 700px) {
+  .row > .pick {
+    padding: 0 12px;
+  }
+
+  /* They stand on the photo itself, so they bring their own glass. */
+  .head h2,
+  .others {
+    width: fit-content;
+    padding: 6px 12px;
+    background: var(--panel);
+    backdrop-filter: blur(50px);
+    border-radius: 40px;
+  }
+
+  .pathHead {
+    padding: 10px 12px;
+    background: var(--panel);
+    backdrop-filter: blur(50px);
+    border-radius: var(--corner);
+  }
+}
+
+@media (width >= 700px) {
+  .listed {
+    gap: 24px;
+  }
+
+  .active p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .courses {
+    gap: 24px;
+  }
+
+  .active {
+    grid-template-columns: clamp(150px, 18vw, 210px) minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px clamp(18px, 2vw, 28px);
+    padding: 18px;
+  }
+
+  .active [data-cover] {
+    grid-row: 1 / -1;
+    width: 100%;
+    height: 140px;
+    border-radius: 12px;
+  }
+
+  .about {
+    align-self: end;
+  }
+
+  .active h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 34px;
+  }
+
+  .progress {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: start;
+    max-width: 380px;
+  }
+
+  .meter {
+    margin-bottom: 10px;
+  }
+
+  .go {
+    grid-row: 1 / -1;
+    grid-column: 3;
+    min-width: 120px;
+    min-height: 44px;
+    border-radius: 12px;
+    margin-right: 14px;
+    font-size: 14px;
+  }
+
+  .head {
+    margin-bottom: 14px;
+    gap: 16px;
+  }
+
+  .head h2 {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 26px;
+  }
+
+  .path + .path {
+    margin-top: 32px;
+  }
+
+  .path + .others {
+    margin: 32px 0 14px;
+  }
+
+  .path h3,
+  .others {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 26px;
+  }
+
+  .pathHead {
+    margin-bottom: 12px;
+  }
+
+  .pathHead p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .rows {
+    gap: 16px;
+  }
+
+  .row {
+    min-height: 90px;
+    padding: 12px 24px 12px 14px;
+    background: none;
+    backdrop-filter: none;
+    border: 1px solid rgb(224 224 224 / 30%);
+    border-radius: 20px;
+  }
+
+  .open {
+    gap: 16px;
+  }
+
+  .open [data-cover] {
+    width: 88px;
+    height: 64px;
+    border-radius: 12px;
+  }
+
+  .open b {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 30px;
+  }
+}
+
+/* Very narrow phones: the button goes under the course. */
+@media (width < 350px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

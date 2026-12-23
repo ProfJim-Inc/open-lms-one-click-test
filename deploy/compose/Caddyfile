@@ -1,0 +1,44 @@
+# The HTTPS proxy of docker-compose.yml, on when .env has COMPOSE_PROFILES=https.
+# https-proxy.sh checks the addresses, fills in the {$...} values and adds the course content host.
+# See "HTTPS on one server" in docs/deploy.md.
+{
+	{$CADDY_GLOBAL_OPTIONS}
+}
+
+(site) {
+	{$TLS_FILES}
+	header ?Strict-Transport-Security max-age=31536000
+}
+
+{$LMS_WEB_URL} {
+	import site
+	# The parts of the API that other systems call: directories, AI assistants, learning tools and
+	# whoever checks a launch signature. The browser needs none of the rest, so it stays private.
+	@api path /scim/v2 /scim/v2/* /mcp /mcp/register /.well-known/oauth-protected-resource/mcp /.well-known/jwks.json /lti/*
+	handle @api {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}
+
+{$KC_HOSTNAME} {
+	import site
+	# Sign-in only. The admin console and the master realm answer the addresses in
+	# KEYCLOAK_ADMIN_FROM and nobody else.
+	@public path /realms/lms /realms/lms/* /resources/* /.well-known/* /robots.txt
+	# Where an assistant looks for its client ID. The API answers, and everything else about
+	# sign-in is Keycloak's.
+	@assistants path /.well-known/oauth-authorization-server/realms/lms
+	@staff remote_ip {$KEYCLOAK_ADMIN_FROM}
+	# "/realms/lms;x/" could mean one path here and another in Keycloak. Sign-in never uses it.
+	@unclear path *;*
+	route {
+		respond @unclear 404
+		reverse_proxy @assistants api:4000
+		reverse_proxy @staff keycloak:8080
+		reverse_proxy @public keycloak:8080
+		respond 404
+	}
+}

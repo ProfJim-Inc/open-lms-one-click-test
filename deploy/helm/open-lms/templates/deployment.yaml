@@ -1,0 +1,93 @@
+{{- range $component := list "api" "web" }}
+{{- $app := index $.Values $component }}
+{{- $ctx := dict "root" $ "component" $component }}
+{{- $name := printf "%s-%s" (include "open-lms.fullname" $) $component }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "open-lms.labels" $ctx | nindent 4 }}
+spec:
+  {{- if not $app.autoscaling.enabled }}
+  replicas: {{ $app.replicaCount }}
+  {{- end }}
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      {{- include "open-lms.selectorLabels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "open-lms.labels" $ctx | nindent 8 }}
+      annotations:
+        checksum/config: {{ include "open-lms.config" $ctx | sha256sum | quote }}
+        {{- if and (eq $component "api") $.Values.devSecret.create }}
+        checksum/secret: {{ toJson $.Values.devSecret.stringData | sha256sum | quote }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "open-lms.serviceAccountName" $ | quote }}
+      {{- include "open-lms.podSettings" $ | nindent 6 }}
+      {{- with $.Values.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- range . }}
+        - maxSkew: {{ .maxSkew }}
+          topologyKey: {{ .topologyKey | quote }}
+          whenUnsatisfiable: {{ .whenUnsatisfiable }}
+          labelSelector:
+            matchLabels:
+              {{- include "open-lms.selectorLabels" $ctx | nindent 14 }}
+        {{- end }}
+      {{- end }}
+      containers:
+        - name: {{ $component }}
+          image: {{ include "open-lms.image" (dict "root" $ "image" $app.image) | quote }}
+          imagePullPolicy: {{ $app.image.pullPolicy }}
+          securityContext:
+            {{- include "open-lms.containerSecurityContext" $ | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: {{ ternary 4000 3000 (eq $component "api") }}
+              protocol: TCP
+          envFrom:
+            {{- if eq $component "api" }}
+            - secretRef:
+                name: {{ include "open-lms.secretName" $ | quote }}
+            {{- end }}
+            - configMapRef:
+                name: {{ $name }}
+          {{- range $type, $probe := $app.probes }}
+          {{ $type }}Probe:
+            httpGet:
+              path: {{ $probe.path | quote }}
+              port: http
+            periodSeconds: {{ $probe.periodSeconds }}
+            timeoutSeconds: {{ $probe.timeoutSeconds }}
+            failureThreshold: {{ $probe.failureThreshold }}
+          {{- end }}
+          resources:
+            {{- toYaml $app.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            {{- if eq $component "web" }}
+            - name: next-cache
+              mountPath: /app/apps/web/.next/cache
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir:
+            # An uploaded course package is checked here before it is stored: 512 MB each.
+            sizeLimit: {{ if eq $component "api" }}2Gi{{ else }}64Mi{{ end }}
+        {{- if eq $component "web" }}
+        - name: next-cache
+          emptyDir:
+            sizeLimit: 512Mi
+        {{- end }}
+{{- end }}

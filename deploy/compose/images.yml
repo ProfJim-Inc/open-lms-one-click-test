@@ -1,0 +1,10 @@
+# Layer over docker-compose.yml for registry installs. Keep the same startup and health checks.
+services:
+  api:
+    build: !reset null
+    image: ${LMS_API_IMAGE:?set LMS_API_IMAGE}
+    environment:
+      APP_VERSION: ${LMS_VERSION:?set LMS_VERSION}
+  web:
+    build: !reset null
+    image: ${LMS_WEB_IMAGE:?set LMS_WEB_IMAGE}

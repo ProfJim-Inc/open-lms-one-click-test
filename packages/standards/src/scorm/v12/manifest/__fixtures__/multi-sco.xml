@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample course: three lessons in two modules, shared assets, a final quiz. -->
+<manifest identifier="workplace-induction" version="2.1" xml:base="course/"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <imsmd:lom>
+      <imsmd:general>
+        <imsmd:title>
+          <imsmd:langstring xml:lang="en">Workplace Induction</imsmd:langstring>
+        </imsmd:title>
+      </imsmd:general>
+    </imsmd:lom>
+  </metadata>
+  <organizations default="induction-org">
+    <organization identifier="induction-org" structure="hierarchical">
+      <title>Workplace Induction</title>
+      <item identifier="module-1">
+        <title>Module 1: Getting started</title>
+        <item identifier="lesson-welcome" identifierref="res-welcome">
+          <title>Welcome &amp; overview</title>
+          <adlcp:datafromlms>theme=light;lang=en</adlcp:datafromlms>
+        </item>
+        <item identifier="lesson-building" identifierref="res-building" parameters="?floor=2&amp;wing=east">
+          <title><![CDATA[Finding your way <around>]]></title>
+          <adlcp:prerequisites type="aicc_script">lesson-welcome</adlcp:prerequisites>
+          <adlcp:maxtimeallowed>00:45:00</adlcp:maxtimeallowed>
+          <adlcp:timelimitaction>continue,message</adlcp:timelimitaction>
+        </item>
+      </item>
+      <item identifier="module-2">
+        <title>Module 2: Staying safe</title>
+        <item identifier="unit-safety">
+          <title>Safety</title>
+          <item identifier="lesson-safety" identifierref="res-safety">
+            <title>Safety essentials</title>
+          </item>
+          <item identifier="handout" identifierref="res-handout" isvisible="false">
+            <title>Safety handout</title>
+          </item>
+        </item>
+        <item identifier="final-quiz" identifierref="res-quiz">
+          <title>Final quiz</title>
+          <adlcp:prerequisites type="aicc_script">lesson-welcome&amp;lesson-building&amp;lesson-safety</adlcp:prerequisites>
+          <adlcp:maxtimeallowed>0001:00:00.00</adlcp:maxtimeallowed>
+          <adlcp:timelimitaction>exit,message</adlcp:timelimitaction>
+          <adlcp:masteryscore>70.5</adlcp:masteryscore>
+        </item>
+      </item>
+    </organization>
+    <organization identifier="quiz-only-org">
+      <title>Quiz only</title>
+      <item identifier="quiz-only-item" identifierref="res-quiz">
+        <title>Final quiz</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources xml:base="content/">
+    <resource identifier="res-welcome" type="webcontent" adlcp:scormtype="sco" xml:base="welcome/" href="index.html">
+      <file href="index.html"/>
+      <file href="media/intro.mp4"/>
+      <dependency identifierref="res-shared"/>
+    </resource>
+    <resource identifier="res-building" type="webcontent" adlcp:scormtype="sco" xml:base="building/" href="index.html?start=lobby">
+      <file href="index.html"/>
+      <dependency identifierref="res-shared"/>
+    </resource>
+    <resource identifier="res-safety" type="webcontent" adlcp:scormtype="sco" href="safety/launch.html#intro">
+      <file href="safety/launch.html"/>
+      <dependency identifierref="res-shared"/>
+    </resource>
+    <resource identifier="res-handout" type="webcontent" adlcp:scormtype="asset" href="safety/handout.pdf">
+      <file href="safety/handout.pdf"/>
+    </resource>
+    <resource identifier="res-quiz" type="webcontent" adlcp:scormtype="sco" xml:base="quiz/" href="quiz.html">
+      <file href="quiz.html"/>
+      <file href="questions.json"/>
+      <dependency identifierref="res-shared"/>
+    </resource>
+    <resource identifier="res-shared" type="webcontent" adlcp:scormtype="asset">
+      <file href="shared/api-wrapper.js"/>
+      <file href="shared/styles.css"/>
+    </resource>
+  </resources>
+</manifest>

@@ -1,0 +1,46 @@
+{
+  "name": "@open-lms/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LMS API: courses, enrolments, progress",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --import ./dist/instrument.js dist/index.js",
+    "openapi": "node dist/openapi/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1195.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@open-lms/connectors": "workspace:*",
+    "@open-lms/contracts": "workspace:*",
+    "@open-lms/db": "workspace:*",
+    "@open-lms/logger": "workspace:*",
+    "@open-lms/standards": "workspace:*",
+    "drizzle-orm": "^0.45.2",
+    "express": "^5.0.1",
+    "helmet": "^8.0.0",
+    "jose": "^6.3.1",
+    "nodemailer": "^11.1.0",
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@open-lms/config": "workspace:*",
+    "@seriousme/openapi-schema-validator": "^2.12.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/smtp-server": "^3.5.13",
+    "@types/supertest": "^6.0.2",
+    "@types/yauzl": "^3.4.0",
+    "ajv": "^8.20.0",
+    "smtp-server": "^3.23.0",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2"
+  }
+}

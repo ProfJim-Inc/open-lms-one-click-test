@@ -1,0 +1,104 @@
+/* How many cards are in a row, and which show, comes from card-grid.ts. Phone first. */
+.space {
+  container: cards / inline-size;
+}
+
+.pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-content: start;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.turn {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 13px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  background: rgb(144 144 144 / 31%);
+  border: 0;
+  border-radius: 50%;
+}
+
+.arrow:hover {
+  background: rgb(160 160 160 / 45%);
+}
+
+.arrow[aria-disabled='true'] {
+  cursor: default;
+  background: rgb(144 144 144 / 14%);
+}
+
+.arrow[aria-disabled='true'] svg {
+  opacity: 0.45;
+}
+
+.arrow svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.list {
+  display: grid;
+}
+
+/* From a tablet up the cards lie on a panel of dark glass. */
+@media (width >= 700px) {
+  .space {
+    --panel-pad: clamp(12px, 1.6vw, 24px);
+
+    padding: var(--panel-pad);
+  }
+
+  .arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Beside the coach the panel is as tall as the coach. */
+  [data-coach='on'] > .space {
+    display: grid;
+    align-content: center;
+    background: var(--panel);
+    backdrop-filter: blur(50px);
+    border-radius: 16px;
+  }
+
+  /* With no coach it hugs the cards, with the sheet around it. */
+  [data-coach='off'] > .space {
+    width: 100%;
+    padding: calc(var(--pad) + var(--panel-pad));
+  }
+
+  [data-coach='off'] > .space > .pages::before,
+  [data-coach='off'] > .space > .pages::after {
+    position: absolute;
+    inset: calc(-1 * var(--panel-pad));
+    z-index: -1;
+    content: '';
+    background: var(--panel);
+    backdrop-filter: blur(50px);
+    border-radius: 16px;
+  }
+
+  [data-coach='off'] > .space > .pages::before {
+    inset: calc(-1 * (var(--pad) + var(--panel-pad)));
+    background: var(--sheet);
+    backdrop-filter: blur(85.6px);
+  }
+}

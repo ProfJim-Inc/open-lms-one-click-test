@@ -1,0 +1,39 @@
+{
+  "name": "@open-lms/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The LMS web app: learner area and admin area (with the setup wizard), one Next.js app",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app pages test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.3.5",
+    "@mui/material-nextjs": "^7.3.10",
+    "@open-lms/contracts": "workspace:*",
+    "@open-lms/maker-ui": "workspace:*",
+    "@open-lms/ui": "workspace:*",
+    "next": "^16.5.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "yaml": "^2.9.1"
+  }
+}

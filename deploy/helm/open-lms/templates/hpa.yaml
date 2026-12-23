@@ -1,0 +1,30 @@
+{{- range $component := list "api" "web" }}
+{{- $app := index $.Values $component }}
+{{- $name := printf "%s-%s" (include "open-lms.fullname" $) $component }}
+{{- if $app.autoscaling.enabled }}
+{{- if gt (int $app.autoscaling.minReplicas) (int $app.autoscaling.maxReplicas) }}
+  {{- fail (printf "%s.autoscaling.minReplicas must not exceed maxReplicas" $component) }}
+{{- end }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "open-lms.labels" (dict "root" $ "component" $component) | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $name }}
+  minReplicas: {{ $app.autoscaling.minReplicas }}
+  maxReplicas: {{ $app.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ $app.autoscaling.targetCPUUtilizationPercentage }}
+{{- end }}
+{{- end }}

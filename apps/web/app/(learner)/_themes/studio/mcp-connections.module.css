@@ -1,0 +1,153 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.panel h2 span {
+  display: inline-block;
+  padding-bottom: 10px;
+  border-bottom: 2px solid currentColor;
+  margin-bottom: -1px;
+}
+
+.panel h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.panel svg {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.address,
+.guide,
+.privacy,
+.panel li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.address {
+  margin-top: 6px;
+  padding: 7px 8px 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-small);
+  background: rgb(0 0 0 / 20%);
+}
+
+.notice:not(:empty) {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.url {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: text;
+  user-select: text;
+}
+
+.address button {
+  gap: 6px;
+  /* Wide enough for "Copied", so the button keeps its size when the label changes. */
+  min-width: 108px;
+  transition: background-color 0.15s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swap {
+    animation: swap 0.2s ease-out;
+  }
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (width < 420px) {
+  .guide {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .url {
+    font-size: 14px;
+  }
+}
+
+@media (width < 380px) {
+  .address {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+  }
+}
+
+.guide {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.panel ol {
+  counter-reset: step;
+}
+
+.panel li {
+  margin-top: 10px;
+  counter-increment: step;
+}
+
+.panel li::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: var(--row);
+  border-radius: 50%;
+  font-size: 13px;
+  content: counter(step);
+}
+
+.wayOut {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.clientId {
+  font-size: inherit;
+  font-weight: 550;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.privacy {
+  padding-top: 16px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}

@@ -1,0 +1,20 @@
+export const TOOL_COPY = {
+  title: 'New course from an outside tool',
+  lead: 'Learners read your description here, then open the tool. The course is done when the tool sends back a result.',
+  form: 'Course from an outside tool',
+  tool: 'Outside tool',
+  toolHint: 'An IT admin keeps this list in Settings, under Outside tools.',
+  chooseTool: 'Choose a tool',
+  searchTools: 'Search tools',
+  toolNeeded: 'Choose the tool that this course opens.',
+  save: 'Save as draft',
+  cancel: 'Cancel',
+  toolRefused:
+    'This tool cannot be used for a course. It may have been removed or changed. Choose another one, or ask an IT admin.',
+  lookFirst: 'The draft may be there already, so look in the list of courses first.',
+  noneTitle: 'There is no outside tool to choose',
+  noneBody: 'An IT admin first adds one in Settings, under Outside tools.',
+  back: 'Back to courses',
+  instead: 'Is the whole course in a coach, a roleplay or another tool outside this LMS?',
+  insteadLink: 'Use an outside tool',
+} as const;

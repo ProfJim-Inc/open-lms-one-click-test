@@ -1,0 +1,30 @@
+# Only used by scripts/__tests__/ldap-ad-test.sh.
+services:
+  postgres: { ports: !reset [] }
+  keycloak:
+    ports: !override ['127.0.0.1::8080']
+    volumes:
+      - ${KEYCLOAK_CA:?run scripts/__tests__/ldap-ad-test.sh}:/opt/keycloak/conf/truststores/ad.pem:ro
+
+  dc:
+    build: ./ldap-ad
+    hostname: dc.example.test
+    networks:
+      default:
+        aliases: [dc.example.test]
+    environment:
+      - LDAP_BIND_CREDENTIAL
+      - LDAP_TEST_PASSWORD
+    volumes:
+      - ${AD_TLS_DIR:?run scripts/__tests__/ldap-ad-test.sh}/ca.pem:/certs/ca.pem:ro
+      - ${AD_TLS_DIR}/server.pem:/certs/cert.pem:ro
+      - ${AD_TLS_DIR}/server.key:/certs/key.pem:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          LDAPTLS_CACERT=/certs/ca.pem ldapsearch -x -H ldaps://dc.example.test:636
+          -s base -b '' defaultNamingContext | grep -qi '^defaultNamingContext: DC=example,DC=test'
+      interval: 3s
+      timeout: 5s
+      retries: 40

@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+dist
+.next
+apps/*/tsconfig.json
+apps/*/next-env.d.ts
+packages/db/migrations
+# Helm templates contain Go directives that the YAML parser cannot read.
+deploy/helm/open-lms/templates/
+# maker-ui: the vendored token file and the public-surface snapshots are compared byte for byte.
+packages/maker-ui/src/theme/tokens/maker-tokens.json
+packages/maker-ui/src/__tests__/__snapshots__/

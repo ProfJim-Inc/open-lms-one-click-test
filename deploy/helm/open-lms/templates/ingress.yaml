@@ -1,0 +1,44 @@
+{{- if .Values.ingress.enabled }}
+{{- $name := include "open-lms.fullname" . }}
+{{- $tls := list }}
+{{- range concat .Values.ingress.web.hosts .Values.ingress.api.hosts }}
+  {{- if .tlsSecretName }}
+    {{- $tls = append $tls (dict "hosts" (list .host) "secretName" .tlsSecretName) }}
+  {{- end }}
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "open-lms.labels" (dict "root" .) | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . | quote }}
+  {{- end }}
+  {{- with $tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- range $component := list "web" "api" }}
+    {{- range (index $.Values.ingress $component).hosts }}
+    - host: {{ .host | quote }}
+      http:
+        paths:
+          {{- range .paths }}
+          - path: {{ . | quote }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $name }}-{{ $component }}
+                port:
+                  name: http
+          {{- end }}
+    {{- end }}
+    {{- end }}
+{{- end }}

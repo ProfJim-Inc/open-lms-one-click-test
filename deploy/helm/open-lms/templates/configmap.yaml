@@ -1,0 +1,12 @@
+{{- range $component := list "api" "web" }}
+{{- $ctx := dict "root" $ "component" $component }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "open-lms.fullname" $ }}-{{ $component }}
+  labels:
+    {{- include "open-lms.labels" $ctx | nindent 4 }}
+data:
+  {{- include "open-lms.config" $ctx | nindent 2 }}
+{{- end }}

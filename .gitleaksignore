@@ -1,0 +1,9 @@
+# Findings the secret scan may pass over. Each line is one finding: commit:file:rule:line.
+# Add a line only for a value that is checked and is not a secret.
+
+# Made-up row ids (UUIDs) in test data. The scan reads `TOKEN_ID = '…'` as an API key.
+d5e076d003308bf9eedcf276b1609ef8a019953a:apps/web/test/sign-in.ts:generic-api-key:5
+b8a9e188f954d449599a063b5b2398612014c56c:apps/web/app/_api/__tests__/scim-tokens.test.ts:generic-api-key:7
+
+# A made-up client secret in a test, for a Keycloak client that exists only there.
+9f67cb4077a9639108caf3d9e45cbd69f6e2e4eb:scripts/__tests__/invite-client.test.mjs:generic-api-key:20

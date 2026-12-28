@@ -83,7 +83,7 @@ importers:
         version: 6.3.1
       nodemailer:
         specifier: ^11.1.0
-        version: 11.1.0
+        version: 11.4.1
       yauzl:
         specifier: ^3.4.0
         version: 3.4.0
@@ -120,7 +120,7 @@ importers:
         version: 8.20.0
       smtp-server:
         specifier: ^3.23.0
-        version: 3.23.0
+        version: 3.23.5
       supertest:
         specifier: ^7.0.0
         version: 7.3.2
@@ -3146,8 +3146,8 @@ packages:
   hoist-non-react-statics@3.3.2:
     resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
 
-  hono@4.13.27:
-    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
+  hono@4.13.28:
+    resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
     engines: {node: '>=16.9.0'}
 
   html-encoding-sniffer@4.0.0:
@@ -3581,12 +3581,8 @@ packages:
     resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.10:
-    resolution: {integrity: sha512-/KBL4vgOhNpd+PHMs/OgZlRE/wcuMi1yQGqL4vewNNqmDxmnHF4QIx7fTdNEOsTpF/HWQPFVvuekno2YQNfA2Q==}
-    engines: {node: '>=20.0.0'}
-
-  nodemailer@11.1.0:
-    resolution: {integrity: sha512-Bg69Z1Pb+k6fYoeoyJsNLmRWflW+sINpDq8+Ad5QDyEOT32qk/NpH6elDIqkrcEe7PHLrlRN+RJZp6z0nDFN0w==}
+  nodemailer@11.4.1:
+    resolution: {integrity: sha512-Vfj6SpGMgdMBoWm9YD3Z90aNNc8Aln5fUYFeaBebKzcAsgTJ1oBqqW/QqtQOHVbBlyMkl+6W/1ms2B7tz7K+zg==}
     engines: {node: '>=20.0.0'}
 
   nwsapi@2.2.28:
@@ -4056,8 +4052,8 @@ packages:
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
-  smtp-server@3.23.0:
-    resolution: {integrity: sha512-zaqXC4t206BqLJU2sQ4Jk/fUvukP7yGTOdYlH54/zLTWc9ZvNNS1IqIT37h3XnF7cV+eAfrpWCPOlyxDvta2pA==}
+  smtp-server@3.23.5:
+    resolution: {integrity: sha512-1/mXjjxHBIexyEqNfAKZkj/TL7I4tAq+AqnnmD+VBcFyIEvTL8K3aK/nfJZkEqumeKKoA933t9tbOjIpwbpiKA==}
     engines: {node: '>=20.0.0'}
 
   sonic-boom@4.2.1:
@@ -5160,9 +5156,9 @@ snapshots:
 
   '@fontsource-variable/inter@5.3.2': {}
 
-  '@hono/node-server@2.1.13(hono@4.13.27)':
+  '@hono/node-server@2.1.13(hono@4.13.28)':
     dependencies:
-      hono: 4.13.27
+      hono: 4.13.28
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -5310,7 +5306,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.32.3(zod@4.6.7)':
     dependencies:
-      '@hono/node-server': 2.1.13(hono@4.13.27)
+      '@hono/node-server': 2.1.13(hono@4.13.28)
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       content-type: 1.0.5
@@ -5320,7 +5316,7 @@ snapshots:
       eventsource-parser: 3.1.1
       express: 5.3.0
       express-rate-limit: 8.7.6(express@5.3.0)
-      hono: 4.13.27
+      hono: 4.13.28
       jose: 6.3.1
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.2
@@ -7159,7 +7155,7 @@ snapshots:
     dependencies:
       react-is: 16.13.1
 
-  hono@4.13.27: {}
+  hono@4.13.28: {}
 
   html-encoding-sniffer@4.0.0:
     dependencies:
@@ -7594,9 +7590,7 @@ snapshots:
 
   node-releases@2.0.70: {}
 
-  nodemailer@10.6.10: {}
-
-  nodemailer@11.1.0: {}
+  nodemailer@11.4.1: {}
 
   nwsapi@2.2.28: {}
 
@@ -8176,9 +8170,9 @@ snapshots:
 
   siginfo@2.0.0: {}
 
-  smtp-server@3.23.0:
+  smtp-server@3.23.5:
     dependencies:
-      nodemailer: 10.6.10
+      nodemailer: 11.4.1
       punycode.js: 2.3.1
 
   sonic-boom@4.2.1:

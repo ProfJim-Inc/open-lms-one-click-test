@@ -4,6 +4,12 @@ packages:
   - e2e
 onlyBuiltDependencies:
   - esbuild
+# REGRESSION GUARD: each entry moves a parent off a vulnerable release it still asks for.
+#   core-utils: drizzle-kit brings it and it pins esbuild 0.18, whose dev server answers any website.
+#   parse5:     jsdom asks for 7.x (tests only); the denial-of-service fix is in 8.1.1.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': ^0.25.12
+  'parse5@>=7.0.0 <8.1.1': ^8.1.1
 # The connector catalog's install script downloads a tunnel program, which the LMS never uses.
 ignoredBuiltDependencies:
   - corsair
